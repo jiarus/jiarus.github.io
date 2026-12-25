@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="看到一个有趣的 GitHub 项目，先别急着复制命令。用一套检查清单判断项目是否活跃、依赖是否完整、硬件是否兼容、运行是否安全，以及部署成本是否可接受。">
+  <title>GitHub 上的开源项目，怎么判断能不能部署？ · 像素与参数</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../notes/editorial.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="header shell">
+    <a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span>像素与参数<span class="orange">.</span></span></a>
+    <button class="menu-toggle" aria-label="打开导航" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" aria-label="主导航"><a href="../index.html#home">首页</a><a href="../index.html#projects">项目</a><a href="../resources.html">免费资源</a><a href="../index.html#practice">实践</a><a class="active" href="../notes.html">笔记</a><a class="nav-cta" href="../index.html#about">关于我 <b>↗</b></a></nav>
+  </header>
+  <main class="editorial shell">
+    <div class="editorial-breadcrumb"><a href="../notes.html">笔记</a><span>/</span><span>开源项目</span></div>
+    <article>
+      <header class="editorial-header">
+        <div class="editorial-meta"><span>开源项目</span><i>·</i><span>实用指南</span><i>·</i><span>约 10 分钟</span></div>
+        <h1>GitHub 上的开源项目，怎么判断能不能部署？</h1>
+        <p class="editorial-deck">看到一个有趣的 GitHub 项目，先别急着复制命令。用一套检查清单判断项目是否活跃、依赖是否完整、硬件是否兼容、运行是否安全，以及部署成本是否可接受。</p>
+        <div class="editorial-byline"><span class="byline-mark">P.</span><span><b>像素与参数</b><small>整理于 2026.12.24 · 持续修订</small></span></div>
+      </header>
+      <nav class="editorial-toc" aria-label="文章目录"><b>本文目录</b><a href="#first-look">01. 先看项目主页</a><a href="#requirements">02. 确认运行环境</a><a href="#architecture">03. 检查架构和依赖</a><a href="#security">04. 先做安全检查</a><a href="#run">05. 从最小方式启动</a><a href="#maintain">06. 评估后续维护成本</a></nav>
+      <div class="editorial-body"><p>GitHub 上每天都有新项目。看到一个演示视频或 README，感觉很实用，就想马上部署到自己的服务器上。但真正开始后，可能遇到依赖版本不匹配、缺少模型文件、只支持特定显卡、配置项写不清楚，甚至启动后才发现需要付费 API。</p>
+<p>为了减少这种“装到一半才发现不适合”的情况，可以先花十分钟做一次部署前检查。它不能保证项目一定能运行，但能提前暴露大部分明显风险。</p>
+<h2 id="first-look">01. 先看项目主页，不要只看 Star 数</h2>
+<p>Star 可以作为关注度参考，但不能直接代表项目质量。优先检查以下信息：</p>
+<ul><li><strong>最近更新时间：</strong>最近是否仍有提交、版本发布或维护说明。</li><li><strong>Issue 和 Pull Request：</strong>用户遇到的问题是否有人回应，常见问题是否长期无人处理。</li><li><strong>README 是否完整：</strong>有没有安装步骤、配置说明、运行示例和故障排查。</li><li><strong>Release 是否明确：</strong>有没有稳定版本、变更记录和升级说明。</li><li><strong>维护者背景：</strong>仓库属于个人实验、课程示例，还是有人持续维护的项目。</li></ul>
+<p>不要把“最后提交时间很近”当作唯一标准。某些成熟项目更新频率不高，但文档和版本稳定；反过来，一个每天提交的项目也可能处于快速变化阶段。</p>
+<h2 id="requirements">02. 确认项目到底需要什么环境</h2>
+<p>在运行命令之前，先找到 README 中的 Requirements、Installation、Environment 或 Prerequisites 部分。重点记录：</p>
+<ul><li>操作系统：Linux、Windows、macOS，是否要求特定发行版。</li><li>运行时：Python、Node.js、Java、Go 等语言及版本。</li><li>硬件：CPU、内存、磁盘、GPU、显存和 CUDA 版本。</li><li>外部服务：数据库、Redis、对象存储、模型 API、OAuth 应用。</li><li>网络条件：是否需要下载模型、访问外部 API 或开放端口。</li></ul>
+<p>把需求整理成一张小表，避免遗漏：</p>
+<pre><code>项目：
+操作系统：
+语言 / 运行时版本：
+CPU / 内存：
+GPU / 显存：
+数据库 / Redis：
+外部 API：
+需要开放的端口：
+预计磁盘占用：
+是否有付费依赖：</code></pre>
+<h2 id="architecture">03. 检查 CPU 架构和依赖是否匹配</h2>
+<p>这一步经常被忽略。服务器可能是 x86_64，也可能是 ARM64；本地电脑可能有 NVIDIA GPU，云服务器却只有 CPU。一个项目能在作者电脑上运行，不代表能在你的环境中运行。</p>
+<h3>查看服务器架构</h3><pre><code>uname -m
+# x86_64 通常表示 64 位 x86
+# aarch64 通常表示 64 位 ARM</code></pre>
+<h3>查看 Docker 镜像支持的平台</h3><p>如果项目提供 Docker 镜像，检查是否发布了与你服务器匹配的架构。可以查看镜像仓库的 manifest 信息，或阅读项目文档中的 multi-architecture 说明。不要默认所有镜像都同时支持 AMD64 和 ARM64。</p>
+<h3>检查版本锁定</h3><p>优先使用项目提供的锁定文件和指定版本，例如 <code>requirements.txt</code>、<code>poetry.lock</code>、<code>package-lock.json</code>、<code>pnpm-lock.yaml</code>、Maven Wrapper 或 Dockerfile。不要一开始就把所有依赖升级到最新版，这会引入额外变量。</p>
+<h2 id="security">04. 运行前先做安全检查</h2>
+<p>开源不代表可以不检查就运行。尤其是需要访问本地文件、SSH 密钥、云账号或 API Key 的项目，建议先看：</p>
+<ul><li><strong>安装脚本：</strong>检查 <code>install.sh</code>、<code>setup.py</code>、Dockerfile 和启动脚本做了什么。</li><li><strong>权限要求：</strong>是否要求 root、Docker privileged、挂载整个宿主机目录或访问 Docker Socket。</li><li><strong>网络行为：</strong>启动后会连接哪些域名、监听哪些端口，是否暴露管理后台。</li><li><strong>密钥管理：</strong>是否通过环境变量或密钥管理服务传入凭证，是否误把密钥写进仓库。</li><li><strong>许可证：</strong>是否允许商业使用、修改、再分发，是否有额外模型或数据许可。</li></ul>
+<p>尤其不要把真实 API Key、私钥、数据库密码提交到 Git 仓库。项目通常会提供 <code>.env.example</code>，应复制为本地 <code>.env</code>，再填入自己的值，并确认 <code>.env</code> 已加入 <code>.gitignore</code>。</p>
+<pre><code>cp .env.example .env
+# 编辑 .env，填入自己的配置
+# 检查 .gitignore 是否包含：
+.env
+.env.*
+!.env.example</code></pre>
+<p>如果不理解某个安装脚本，不要直接以管理员权限执行。先阅读脚本，必要时在一次性虚拟机或容器中测试。</p>
+<h2 id="run">05. 从最小方式启动，不要一次部署全部组件</h2>
+<p>如果项目提供 Docker Compose，可以先阅读 <code>compose.yaml</code> 或 <code>docker-compose.yml</code>，确认服务、端口、卷挂载和环境变量。先用最小配置启动，观察日志，再逐步增加组件。</p>
+<pre><code># 查看 compose 配置
+docker compose config
+
+# 后台启动
+docker compose up -d
+
+# 查看容器状态
+docker compose ps
+
+# 查看日志
+docker compose logs --tail=100</code></pre>
+<p>如果没有 Docker，就按项目指定的运行时和版本安装依赖。启动成功后，先检查本机端口和健康状态，不要急着把服务暴露到公网。</p>
+<h3>上线前的最低检查</h3><ul><li>默认密码是否已经修改？</li><li>管理后台是否需要登录？</li><li>是否只开放必要端口？</li><li>HTTPS 和域名是否配置好？</li><li>数据是否有备份？</li><li>日志里是否出现密钥或个人信息？</li></ul>
+<h2 id="maintain">06. 评估后续维护成本</h2>
+<p>部署成功只是开始。真正长期使用前，还要考虑：</p>
+<ul><li><strong>升级：</strong>版本更新是否有迁移步骤，能否回滚？</li><li><strong>数据：</strong>数据保存在容器内部还是持久化卷？删除容器会不会丢失？</li><li><strong>备份：</strong>配置、数据库和用户上传文件如何备份？</li><li><strong>监控：</strong>服务异常后，如何知道它已经停止？</li><li><strong>成本：</strong>模型 API、GPU、存储、带宽和日志是否持续计费？</li><li><strong>许可证：</strong>如果给客户提供服务，是否符合项目和依赖的许可要求？</li></ul>
+<div class="article-callout"><b>部署前的目标不是证明“我能把它跑起来”，而是确认“我能安全、稳定、可控地使用它”。</b><p>如果项目只能在作者电脑上运行，缺少文档、没有版本说明，也无法确认数据和权限边界，就先把它当作实验项目，不要直接放进生产环境。</p></div>
+<p>把这份检查表保存下来。以后遇到新的 GitHub 项目，可以先按顺序检查，再决定是否值得投入时间部署。这样积累下来的不是某个项目的安装命令，而是一套可以迁移到不同项目的判断方法。</p>
+<div class="editorial-sources"><b>延伸资料</b><ul><li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories" target="_blank" rel="noreferrer">GitHub：About repositories</a></li><li><a href="https://docs.docker.com/compose/" target="_blank" rel="noreferrer">Docker Compose 文档</a></li><li><a href="https://docs.docker.com/build/building/multi-platform/" target="_blank" rel="noreferrer">Docker：Multi-platform builds</a></li><li><a href="https://choosealicense.com/" target="_blank" rel="noreferrer">Choose a License</a></li><li><a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning" target="_blank" rel="noreferrer">GitHub：Secret scanning</a></li></ul><p>说明：本文是通用部署前检查清单，不替代具体项目的官方安装文档。不同项目的依赖、许可证和安全边界不同，运行前仍应阅读对应仓库的说明和源码。</p></div></div>
+    </article>
+    <div class="editorial-end"><a href="../notes.html">← 返回全部笔记</a><span>像素与参数 · 记录真实实践</span></div>
+  </main>
+  <footer class="footer shell"><a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span><b>像素与参数<span class="orange">.</span></b><small>探索 AI，记录实践，创造更多可能。</small></span></a><div class="footer-center"><span>Built with curiosity.</span><span>© 2026 像素与参数</span></div><div class="footer-links"><a href="https://github.com/jiarus" target="_blank" rel="noreferrer">GH</a><a href="mailto:hello@example.com">✉</a></div></footer>
+  <script src="../app.js"></script>
+</body></html>

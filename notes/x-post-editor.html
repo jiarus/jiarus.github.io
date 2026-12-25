@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="用一个可复用的 Skill，把 X 推文整理成准确、自然、可复用的中文笔记。附 x-post-editor SKILL.md。">
+  <title>用一个 Skill，润色、总结 X 推文 · 像素与参数</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../notes.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="header shell">
+    <a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span>像素与参数<span class="orange">.</span></span></a>
+    <button class="menu-toggle" aria-label="打开导航" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" aria-label="主导航">
+      <a href="../index.html#home">首页</a><a href="../index.html#projects">项目</a><a href="../resources.html">免费资源</a><a href="../index.html#practice">实践</a><a class="active" href="../notes.html">笔记</a><a class="nav-cta" href="../index.html#about">关于我 <b>↗</b></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="article-hero shell">
+      <div class="article-breadcrumb"><a href="../notes.html">笔记</a><span>/</span><span>AI Skill</span></div>
+      <div class="article-hero-grid">
+        <div>
+          <div class="note-meta"><span>AI SKILL</span><i>·</i><span>内容整理</span><i>·</i><span>约 6 分钟</span></div>
+          <h1>用一个 Skill，<br><em>润色、总结 X 推文。</em></h1>
+          <p>把看到的好内容，从“先收藏”变成“真正看懂、整理好、以后还能找到”。</p>
+          <div class="article-author"><span class="author-avatar">P.</span><span><b>像素与参数</b><small>AI 工具实践 / 2026.12.24</small></span></div>
+        </div>
+        <div class="article-hero-visual">
+          <div class="xpost-card"><div class="xpost-head"><span class="x-avatar">X</span><span><b>Original post</b><small>one idea worth keeping</small></span><i>↗</i></div><p>Good ideas are easy to find.<br><em>Useful notes take a little work.</em></p><div class="xpost-lines"><i></i><i></i><i></i></div><div class="xpost-foot"><span>READ</span><b>→</b><span>UNDERSTAND</span><b>→</b><span>KEEP</span></div></div>
+          <div class="hero-visual-glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-layout shell">
+      <article class="article-content">
+        <p class="article-lead">我平时会在 X 上看到不少值得保存的内容：有人分享 AI 工具用法，有人记录独立开发过程，也有人提出一个很有启发的观点。问题是，收藏之后往往就没有然后了。英文内容读起来费劲，长线程信息密度又高，过几天再找也不容易。</p>
+        <p>所以我做了一个很小的 Skill：<strong>X Post Editor</strong>。它不负责“替我刷 X”，而是把我已经选中的一条推文或一个 Thread，整理成更容易理解、保存和二次使用的中文内容。</p>
+
+        <div class="article-callout"><b>它解决的不是“写得更漂亮”，而是让内容更容易被理解和复用。</b><p>核心工作是理解原文、提炼重点、自然翻译、按用途重组，同时保留原作者的观点和来源。</p></div>
+
+        <div class="article-kicker">01 / THE PROBLEM</div>
+        <h2 id="problem">为什么不直接把推文丢给 AI？</h2>
+        <p>当然可以。但如果每次只说一句“帮我总结一下”，输出质量很容易飘：有时逐句翻译，有时只给一句空泛总结，有时又擅自补充背景，把作者没有说过的话也写进去。</p>
+        <div class="problem-grid">
+          <div><span>01</span><b>输出不稳定</b><p>同样的内容，每次总结结构和详略都不一样。</p></div>
+          <div><span>02</span><b>容易曲解原意</b><p>为了中文流畅，模型可能删掉限定条件或改变语气。</p></div>
+          <div><span>03</span><b>整理后难复用</b><p>只有一段摘要，没有来源、适用条件和后续启发。</p></div>
+        </div>
+        <p>Skill 的价值，是把这些要求变成一套固定的工作规则。以后每次处理类似内容，都能沿着相同流程完成，不必从头解释标准。</p>
+
+        <div class="article-kicker">02 / THE WORKFLOW</div>
+        <h2 id="workflow">它具体怎么工作？</h2>
+        <p>我把处理过程拆成五步。看起来简单，但关键在于每一步都有明确边界。</p>
+        <div class="workflow">
+          <div class="workflow-step"><span>01</span><div><b>接收内容</b><p>输入 X 帖子链接、Thread 链接，或者直接粘贴正文。若链接因登录或权限无法读取，就请用户补充正文，不假装已经读到。</p></div><small>INPUT</small></div>
+          <div class="workflow-step"><span>02</span><div><b>先理解，再动笔</b><p>识别作者在讨论什么、核心观点是什么、论证依赖哪些事实或前提，以及哪些只是作者个人判断。</p></div><small>UNDERSTAND</small></div>
+          <div class="workflow-step"><span>03</span><div><b>按目的整理</b><p>根据需求选择快速总结、中文翻译润色、转成可发布帖子，或整理成长期保存的阅读笔记。</p></div><small>TRANSFORM</small></div>
+          <div class="workflow-step"><span>04</span><div><b>检查有没有“过度发挥”</b><p>检查数字、案例、因果关系和限定词；把原作者观点与整理者自己的延伸分开。</p></div><small>VERIFY</small></div>
+          <div class="workflow-step"><span>05</span><div><b>保留来源，输出成品</b><p>给出清晰的中文内容，并保留原帖链接、作者和可确认的发布时间。</p></div><small>OUTPUT</small></div>
+        </div>
+
+        <div class="article-kicker">03 / FOUR MODES</div>
+        <h2 id="modes">同一条推文，可以有四种整理方式</h2>
+        <div class="mode-list">
+          <div><span class="mode-no">A</span><div><b>快速总结</b><p>一句话概括 + 3～5 个关键观点 + 作者结论。适合快速判断值不值得深入阅读。</p></div><span class="mode-tag">QUICK</span></div>
+          <div><span class="mode-no">B</span><div><b>翻译与润色</b><p>不逐字硬译，而是先理解，再用自然中文表达；专业术语保留必要英文。</p></div><span class="mode-tag">POLISH</span></div>
+          <div><span class="mode-no">C</span><div><b>整理成可发布内容</b><p>根据小红书、X 或公众号调整结构，但明确这是编译、摘要或读后整理，不伪装成原创经历。</p></div><span class="mode-tag">REPURPOSE</span></div>
+          <div><span class="mode-no">D</span><div><b>深度阅读笔记</b><p>整理背景、观点、方法、适用条件、局限和自己的可执行启发，适合长期保存。</p></div><span class="mode-tag">KNOWLEDGE</span></div>
+        </div>
+
+        <div class="article-kicker">04 / A SMALL EXAMPLE</div>
+        <h2 id="example">举个例子：把一句英文观点整理清楚</h2>
+        <p>下面是一个虚构的演示句子，只用于展示 Skill 的处理方式，并非引用某位 X 用户的真实推文。</p>
+        <div class="example-box">
+          <div class="example-label"><span>ORIGINAL / 演示原文</span><i>EN</i></div>
+          <blockquote>Most people don't need another AI tool. They need one workflow they can repeat. Start with one annoying task, automate the boring middle, and keep a human review step.</blockquote>
+          <div class="example-divider"><span>↓</span><small>理解意思后，再组织中文表达</small></div>
+          <div class="example-label"><span>POLISHED / 中文整理</span><i>ZH</i></div>
+          <p class="polished-text">很多人真正缺少的，并不是又一个 AI 工具，而是一套可以反复使用的工作流程。先找出一件让你觉得繁琐的事情，把其中重复、机械的环节交给 AI，同时保留人工检查这一步。</p>
+          <div class="example-summary"><b>核心总结</b><span>与其不断尝试新工具，不如先把一个真实、重复的任务做成稳定工作流。</span></div>
+        </div>
+        <p>这里没有增加“效率提升十倍”之类的结论，也没有把作者的建议包装成经过验证的数据。润色只是让表达更自然，不改变观点的证据强度。</p>
+
+        <div class="article-kicker">05 / THE SKILL FILE</div>
+        <h2 id="skill-file">Skill 里到底写了什么？</h2>
+        <p>它不是一个神秘插件，也不是模型本身。它更像一份给 AI 助手看的工作说明：什么情况下启用、按什么步骤处理、输出什么结构，以及哪些事情不能做。</p>
+        <div class="skill-file-card">
+          <div class="skill-file-head"><span class="file-icon">✳</span><div><b>x-post-editor / SKILL.md</b><small>可直接阅读、复制或下载</small></div><span class="file-ext">MD</span></div>
+          <div class="skill-file-preview"><span>---</span><b>name: x-post-editor</b><br><b>description:</b> summarize, translate, polish...<br><span>---</span><br><br><i># X Post Editor</i><br>将 X 上的单条推文或 Thread，整理成准确、清晰、可复用的中文内容。<br><br><em>核心原则：忠于原文、不补造信息、区分事实与判断。</em>
+          </div>
+          <div class="skill-file-actions"><a href="../skills/x-post-editor/SKILL.md" download>下载 SKILL.md <b>↓</b></a><a href="https://github.com/jiarus/pixels-params/blob/main/skills/x-post-editor/SKILL.md" target="_blank" rel="noreferrer">在 GitHub 查看 <b>↗</b></a></div>
+        </div>
+        <div class="article-callout"><b>怎么使用？</b><p>将文件放进你所使用的、支持 Skills 的 AI 工具的技能目录中，按该工具的安装规则启用。之后把公开 X 链接或推文正文交给助手，说明“总结一下”或“整理成阅读笔记”即可。不同工具的技能目录位置可能不同。</p></div>
+
+        <div class="article-kicker">06 / IMPORTANT BOUNDARIES</div>
+        <h2 id="boundaries">有三件事，必须守住</h2>
+        <div class="boundary-list">
+          <div><b>不要假装读取过链接</b><p>有些帖子需要登录、已经删除或无法访问。如果没有拿到正文，就明确说明并请用户补充。</p></div>
+          <div><b>不要把作者观点变成自己的观点</b><p>摘要、翻译和改写都应保留来源。自己的延伸思考应单独标注。</p></div>
+          <div><b>不要为了传播效果夸大结论</b><p>保留原文的不确定性、适用条件和证据范围；不编造数据、案例或作者背景。</p></div>
+        </div>
+        <p>如果准备公开发布，还要注意引用范围和原帖版权。更适合分享的是自己的理解、必要的短引用和来源链接，而不是整段搬运别人的内容。</p>
+
+        <div class="article-conclusion">
+          <span class="notes-kicker">A NOTE TO KEEP</span>
+          <h2>收藏是暂存，整理才开始产生价值。</h2>
+          <p>我希望把这类 Skill 做成自己的小工具箱：遇到重复任务，就把流程、标准和检查清单沉淀下来。之后不管是读 X、整理技术资料，还是把实践经验转成小红书和公众号内容，都能复用同一套方法。</p>
+          <div class="conclusion-tags"><span>AI Skills</span><span>知识整理</span><span>内容工作流</span></div>
+        </div>
+        <div class="article-source"><span>来源说明</span><p>本文介绍的是「像素与参数」整理的一份自定义 Skill。演示原文为虚构示例；文中没有引用具体 X 用户的真实推文。</p></div>
+      </article>
+
+      <aside class="article-aside">
+        <div class="article-aside-sticky">
+          <div class="aside-toc-card">
+            <span class="notes-kicker">IN THIS NOTE</span><b>本文内容</b>
+            <a href="#problem">为什么要做这个 Skill</a>
+            <a href="#workflow">五步处理流程</a>
+            <a href="#modes">四种输出模式</a>
+            <a href="#example">处理示例</a>
+            <a href="#skill-file">下载 Skill</a>
+            <a href="#boundaries">使用边界</a>
+          </div>
+          <div class="aside-download">
+            <span class="download-symbol">✳</span><b>拿走这个 Skill</b><p>把可复用的处理规则放进你的 AI 工作流。</p>
+            <a href="../skills/x-post-editor/SKILL.md" download>下载 SKILL.md <span>↓</span></a>
+          </div>
+          <a class="back-notes" href="../notes.html">← 返回全部笔记</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="related-notes shell">
+      <div><span class="notes-kicker">KEEP EXPLORING</span><h2>继续看看其他实践<span class="orange">.</span></h2></div>
+      <a href="../resources.html#first-guide"><span>FREE RESOURCE LAB / 001</span><b>不买服务器，普通人如何搭建自己的个人网站？</b><i>↗</i></a>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span><b>像素与参数<span class="orange">.</span></b><small>探索 AI，记录实践，创造更多可能。</small></span></a>
+    <div class="footer-center"><span>Built with curiosity.</span><span>© 2026 像素与参数</span></div>
+    <div class="footer-links"><a href="https://github.com/jiarus" target="_blank" rel="noreferrer">GH</a><a href="mailto:hello@example.com">✉</a></div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

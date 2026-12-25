@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="想上线个人网站或运行一个小工具，不一定要先买 VPS。本文从项目类型、运行方式、成本和维护负担出发，梳理静态托管、Serverless 与云服务器的选择方法。">
+  <title>免费托管、Serverless、云服务器：个人项目到底怎么选？ · 像素与参数</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../notes/editorial.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="header shell">
+    <a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span>像素与参数<span class="orange">.</span></span></a>
+    <button class="menu-toggle" aria-label="打开导航" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" aria-label="主导航"><a href="../index.html#home">首页</a><a href="../index.html#projects">项目</a><a href="../resources.html">免费资源</a><a href="../index.html#practice">实践</a><a class="active" href="../notes.html">笔记</a><a class="nav-cta" href="../index.html#about">关于我 <b>↗</b></a></nav>
+  </header>
+  <main class="editorial shell">
+    <div class="editorial-breadcrumb"><a href="../notes.html">笔记</a><span>/</span><span>免费资源</span></div>
+    <article>
+      <header class="editorial-header">
+        <div class="editorial-meta"><span>免费资源</span><i>·</i><span>实用指南</span><i>·</i><span>约 8 分钟</span></div>
+        <h1>免费托管、Serverless、云服务器：个人项目到底怎么选？</h1>
+        <p class="editorial-deck">想上线个人网站或运行一个小工具，不一定要先买 VPS。本文从项目类型、运行方式、成本和维护负担出发，梳理静态托管、Serverless 与云服务器的选择方法。</p>
+        <div class="editorial-byline"><span class="byline-mark">P.</span><span><b>像素与参数</b><small>整理于 2026.12.24 · 持续修订</small></span></div>
+      </header>
+      <nav class="editorial-toc" aria-label="文章目录"><b>本文目录</b><a href="#start">01. 先看项目需要什么</a><a href="#static">02. 静态托管适合什么</a><a href="#serverless">03. Serverless 适合什么</a><a href="#vps">04. 什么时候需要云服务器</a><a href="#compare">05. 三种方案怎么比较</a><a href="#path">06. 从简单方案开始</a></nav>
+      <div class="editorial-body"><p>很多人准备做一个网站或小工具，第一反应就是租一台云服务器。接着开始研究 Linux、SSH、Nginx、Docker、域名和安全组，项目还没上线，环境已经复杂起来了。</p>
+<p>其实，服务器只是运行项目的一种方式。对于个人主页、文档站、作品集和一些轻量应用，完全可能不需要自己维护一台长期运行的机器。</p>
+<p>选择托管方案时，先不要问“哪个平台免费”，而要问：<strong>我的项目需要持续运行什么？有没有后端？是否需要保存数据？是否依赖系统级权限？</strong></p>
+<h2 id="start">01. 先看项目需要什么</h2>
+<ul><li><strong>只有页面和文件：</strong>HTML、CSS、JavaScript、图片和文档，通常优先静态托管。</li><li><strong>需要少量后端接口：</strong>例如表单处理、简单查询、Webhook，可以评估 Serverless 或托管后端。</li><li><strong>需要持续运行的进程：</strong>例如机器人、爬虫调度、消息消费者、长连接服务，通常需要常驻计算环境。</li><li><strong>需要完整系统控制：</strong>自定义软件、特殊网络配置、Docker Compose 多服务，云服务器更灵活。</li></ul>
+<h2 id="static">02. 静态托管：个人网站的第一选择</h2>
+<p>静态托管的意思是，平台直接把构建好的网页文件分发给访问者。你不需要自己维护 Nginx，也不需要让一台 Linux 机器 24 小时开机。</p>
+<p>常见场景包括个人主页、作品集、技术博客、产品介绍页、文档站、活动落地页，以及前端构建后只依赖外部 API 的项目。</p>
+<p>典型流程是：</p><pre><code>本地编写 HTML / CSS / JS
+        ↓
+提交到 Git 仓库
+        ↓
+托管平台拉取代码
+        ↓
+构建（如有）并发布
+        ↓
+获得可访问的网址</code></pre>
+<p>可了解的服务包括 <a href="https://pages.cloudflare.com/" target="_blank" rel="noreferrer">Cloudflare Pages</a>、<a href="https://pages.github.com/" target="_blank" rel="noreferrer">GitHub Pages</a>。各平台的构建方式、免费额度、商业使用条件和功能边界不同，部署前应看当前官方计划说明。</p>
+<h3>静态托管的优点</h3><ul><li>不需要管理操作系统和系统补丁。</li><li>通常可以和 Git 仓库集成，提交代码后自动发布。</li><li>对访问量不大的个人站点，维护成本很低。</li></ul>
+<h3>它不适合什么？</h3><p>如果你的项目必须在服务器上持续执行后台任务、保存本地文件状态、运行自定义守护进程，单纯静态托管就不够了。需要后端时，可以考虑把前端和后端拆开。</p>
+<h2 id="serverless">03. Serverless：需要后端，但不想管理服务器</h2>
+<p>Serverless 并不是“没有服务器”，而是把服务器的运行和扩缩容管理交给平台。开发者按平台支持的方式部署函数或边缘逻辑，不必自己维护完整操作系统。</p>
+<p>适合的场景包括表单提交、简单 API、身份校验、Webhook、轻量数据转换、定时触发任务等。以 Cloudflare Workers 为例，可以在边缘运行 JavaScript、TypeScript 等代码，并与平台提供的存储和网络产品组合使用。</p>
+<p>官方文档：<a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noreferrer">Cloudflare Workers 文档</a>。</p>
+<h3>Serverless 的优点</h3><ul><li>减少系统维护和服务器补丁工作。</li><li>适合事件驱动、请求触发的短任务。</li><li>可以按平台能力与数据库、对象存储、队列等服务组合。</li></ul>
+<h3>需要提前确认的限制</h3><p>不同平台会限制执行时间、CPU 时间、内存、请求体大小、网络连接方式和存储能力。长期运行的进程、任意系统命令、依赖特殊二进制环境的程序，未必适合 Serverless。免费计划也有用量上限，超过后可能需要付费或受到限制。</p>
+<h2 id="vps">04. 什么时候需要云服务器？</h2>
+<p>云服务器（VPS / VM）给你更完整的操作系统控制权。你可以安装软件、配置防火墙、运行 Docker、设置定时任务和守护进程，也可以自己决定服务如何组织。</p>
+<p>它更适合：</p><ul><li>需要持续运行的机器人、爬虫、消息消费者或后台服务。</li><li>依赖 Docker Compose、多容器或特定系统软件的项目。</li><li>需要自定义网络、磁盘、运行环境或系统级配置的应用。</li><li>希望学习 Linux、部署和运维，并愿意承担维护责任的场景。</li></ul>
+<p>但自由度意味着责任：系统更新、SSH 安全、备份、监控、磁盘空间、证书续期和异常恢复，都需要有人管理。免费服务器也不是“零成本”，还要考虑资源库存、网络质量、账号限制和维护时间。</p>
+<h2 id="compare">05. 三种方案怎么比较？</h2>
+<table><thead><tr><th>维度</th><th>静态托管</th><th>Serverless</th><th>云服务器</th></tr></thead><tbody>
+<tr><td>典型用途</td><td>网页、博客、文档</td><td>轻量 API、事件处理</td><td>常驻服务、完整应用</td></tr>
+<tr><td>系统控制权</td><td>低</td><td>受平台运行时约束</td><td>高</td></tr>
+<tr><td>运维负担</td><td>低</td><td>低到中</td><td>中到高</td></tr>
+<tr><td>后台常驻进程</td><td>不适合</td><td>通常受限</td><td>适合</td></tr>
+<tr><td>成本关注点</td><td>构建、流量和平台额度</td><td>请求量、执行时间、存储</td><td>实例、磁盘、流量和备份</td></tr>
+</tbody></table>
+<p>这不是绝对规则。各平台能力不断变化，具体限制要以产品文档和当前套餐为准。选型时最好把实际请求量、数据存储、运行时间和容灾要求列出来，再核算费用。</p>
+<h2 id="path">06. 从简单方案开始，别过早买服务器</h2>
+<p>如果你只是想做一个个人网站，我建议按下面顺序推进：</p>
+<ol><li>先用静态托管发布最小版本。</li><li>遇到确实需要后端的功能，再把对应部分拆成 API 或 Serverless 函数。</li><li>当项目需要常驻进程、系统权限或复杂容器环境时，再迁移到云服务器。</li><li>上线前检查域名、HTTPS、访问日志、备份和敏感信息管理。</li></ol>
+<div class="article-callout"><b>不要为了“以后可能用得上”提前增加运维复杂度。</b><p>最好的起步架构通常不是功能最多的，而是能以最低维护成本验证真实需求的方案。</p></div>
+<p>如果你正在搭建第一个网站，可以先看本站的 <a href="../resources.html#first-guide">不买服务器，搭建个人网站实战教程</a>；如果明确需要一台 Linux 主机，再参考 <a href="oracle-free-cloud-server.html">Oracle Cloud 免费云服务器申请教程</a>。</p>
+<div class="editorial-sources"><b>官方资料</b><ul><li><a href="https://developers.cloudflare.com/pages/" target="_blank" rel="noreferrer">Cloudflare Pages 文档</a></li><li><a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noreferrer">Cloudflare Workers 文档</a></li><li><a href="https://docs.github.com/en/pages" target="_blank" rel="noreferrer">GitHub Pages 文档</a></li><li><a href="https://www.oracle.com/cloud/free/" target="_blank" rel="noreferrer">Oracle Cloud Free Tier</a></li></ul><p>说明：本文提供架构选型思路，不构成对平台免费额度或服务可用性的承诺。各平台的功能、额度、计费与条款可能调整，正式部署前请核对官方说明。</p></div></div>
+    </article>
+    <div class="editorial-end"><a href="../notes.html">← 返回全部笔记</a><span>像素与参数 · 记录真实实践</span></div>
+  </main>
+  <footer class="footer shell"><a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span><b>像素与参数<span class="orange">.</span></b><small>探索 AI，记录实践，创造更多可能。</small></span></a><div class="footer-center"><span>Built with curiosity.</span><span>© 2026 像素与参数</span></div><div class="footer-links"><a href="https://github.com/jiarus" target="_blank" rel="noreferrer">GH</a><a href="mailto:hello@example.com">✉</a></div></footer>
+  <script src="../app.js"></script>
+</body></html>

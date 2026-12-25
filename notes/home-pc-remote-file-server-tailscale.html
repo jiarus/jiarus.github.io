@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="不用购买 NAS，也不用在路由器上开放 SMB 端口。通过 Windows 文件共享和 Tailscale，让自己的手机、笔记本在外网安全访问家中电脑里的指定文件夹。">
+  <title>如何把家里的电脑变成远程文件服务器？出门也能访问 · 像素与参数</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../notes/editorial.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="header shell">
+    <a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span>像素与参数<span class="orange">.</span></span></a>
+    <button class="menu-toggle" aria-label="打开导航" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" aria-label="主导航"><a href="../index.html#home">首页</a><a href="../index.html#projects">项目</a><a href="../resources.html">免费资源</a><a href="../index.html#practice">实践</a><a class="active" href="../notes.html">笔记</a><a class="nav-cta" href="../index.html#about">关于我 <b>↗</b></a></nav>
+  </header>
+  <main class="editorial shell">
+    <div class="editorial-breadcrumb"><a href="../notes.html">笔记</a><span>/</span><span>远程文件访问</span></div>
+    <article>
+      <header class="editorial-header">
+        <div class="editorial-meta"><span>远程文件访问</span><i>·</i><span>操作教程</span><i>·</i><span>约 7 分钟</span></div>
+        <h1>如何把家里的电脑变成远程文件服务器？出门也能访问</h1>
+        <p class="editorial-deck">不用购买 NAS，也不用在路由器上开放 SMB 端口。通过 Windows 文件共享和 Tailscale，让自己的手机、笔记本在外网安全访问家中电脑里的指定文件夹。</p>
+        <div class="editorial-byline"><span class="byline-mark">P.</span><span><b>像素与参数</b><small>整理于 2026.12.24 · 根据项目官方文档整理</small></span></div>
+      </header>
+      <nav class="editorial-toc" aria-label="文章目录"><b>本文目录</b><a href="#principle">01. 方案原理</a><a href="#share">02. 在 Windows 创建共享文件夹</a><a href="#tailscale">03. 安装 Tailscale</a><a href="#connect">04. 在外面访问文件</a><a href="#safety">05. 安全检查</a><a href="#trouble">06. 常见问题</a></nav>
+      <div class="editorial-body"><div class="article-callout"><b>本文实践状态</b><p>当前版本：已根据项目官方文档整理操作步骤与注意事项。本文尚未标记为作者环境实测；后续完成实际操作后，会补充真实截图、环境信息、遇到的问题和验证结果。不同设备、账户和网络环境可能产生差异，请以实际操作结果为准。</p></div><p>家里有一台 Windows 电脑，里面存着照片、视频和工作资料。出门以后想临时取一个文件，传统做法可能是提前上传网盘，或者折腾路由器端口映射。</p>
+<p>如果只是自己访问自己的设备，可以用一个更简单的方案：Windows 文件共享负责提供文件夹，<strong>Tailscale</strong> 负责让你的设备在外网建立加密的私有连接。它不需要把 SMB 服务直接暴露到公网。</p>
+<h2 id="principle">01. 方案原理</h2>
+<p>家里的电脑作为文件服务器，手机或笔记本作为访问设备。两端都安装 Tailscale，并使用同一个账户加入自己的网络（tailnet）。连接后，设备之间可以通过 Tailscale 主机名或 100.x 地址访问共享文件夹。</p>
+<p>注意：这不是一个任何人都能打开的公共网盘。只有加入你私有网络并获得访问权限的设备才能访问；家中电脑也必须开机、联网，且不能进入睡眠状态。</p>
+<h2 id="share">02. 在 Windows 创建共享文件夹</h2>
+<ol><li>在家里的 Windows 电脑上创建一个专用目录，例如 <code>D:\RemoteShare</code>。不要直接共享整个 C 盘或用户目录。</li><li>右键文件夹，选择“属性”→“共享”→“高级共享”。</li><li>勾选“共享此文件夹”，设置一个简单的共享名，例如 <code>Files</code>。</li><li>进入“权限”，只给需要访问的 Windows 用户读取权限；确实需要远程写入时，再增加更高权限。</li><li>确认 Windows 网络配置文件为“专用网络”，并按系统提示允许文件和打印机共享。</li></ol>
+<p>建议使用一个有密码的 Windows 本地账户访问共享目录。不要为了省事启用匿名访问或给 Everyone 完全控制权限。</p>
+<h2 id="tailscale">03. 在家中电脑和手机安装 Tailscale</h2>
+<ol><li>打开 <a href="https://tailscale.com/download" target="_blank" rel="noreferrer">Tailscale 官方下载页</a>，在家中电脑安装 Windows 客户端并登录。</li><li>在手机或外出时使用的笔记本上也安装 Tailscale，登录同一个账户。</li><li>确认两台设备都显示在线。在 Tailscale 管理控制台的 Machines 页面找到家中电脑的 Tailscale IP，通常是 <code>100.x.y.z</code> 形式。</li><li>记下电脑名或 Tailscale IP，下面连接时会用到。</li></ol>
+<div class="editorial-visual-ref"><span class="visual-ref-kicker">官方操作指南</span><p>Tailscale 官方给出了 Windows 共享文件夹、客户端安装以及不同设备访问文件共享的步骤。</p><a href="https://tailscale.com/docs/use-cases/personal-or-at-home-use/access-nas-media-file-servers" target="_blank" rel="noreferrer">查看远程访问文件服务器指南 ↗</a></div>
+<h2 id="connect">04. 在外面访问家里的文件</h2>
+<h3>另一台 Windows 电脑</h3>
+<p>先连接 Tailscale，然后打开文件资源管理器，在地址栏输入：</p>
+<pre><code>\\100.x.y.z\Files</code></pre>
+<p>把 <code>100.x.y.z</code> 替换成家中电脑的 Tailscale IP，把 <code>Files</code> 替换成刚才设置的共享名。系统提示凭据时，输入家中电脑的 Windows 用户名和密码。想长期使用，可以在“此电脑”里选择“映射网络驱动器”。</p>
+<h3>iPhone / iPad</h3>
+<p>先打开 Tailscale 并确认已连接，再打开“文件”App，点击右上角菜单，选择“连接服务器”，输入：</p>
+<pre><code>smb://100.x.y.z</code></pre>
+<p>选择注册用户，输入 Windows 共享账户的用户名和密码。连接成功后就能浏览共享目录。</p>
+<h3>Android</h3>
+<p>先打开 Tailscale，再使用支持 SMB 网络共享的文件管理器，添加网络位置，地址填写 <code>smb://100.x.y.z/Files</code>，按提示输入 Windows 账户凭据。</p>
+<h2 id="safety">05. 安全检查</h2>
+<ul><li>不要在路由器上把 TCP 445 端口映射到公网。Tailscale 的目的就是让你通过私有网络访问，而不是公开 SMB。</li><li>只共享专用文件夹，不要直接共享整个系统盘。</li><li>使用有密码的账户，权限按“只读”优先配置。</li><li>不要把 Tailscale 账户交给别人；丢失设备后及时在管理控制台撤销该设备。</li><li>重要数据仍需独立备份。远程文件服务器不是备份方案。</li></ul>
+<h2 id="trouble">06. 常见问题</h2>
+<h3>外面访问不到电脑</h3><p>检查家中电脑是否开机、没有睡眠、Tailscale 显示在线；手机端 Tailscale 也必须连接成功。若只在家里能访问，通常是远程设备没有加入同一 tailnet。</p>
+<h3>能 ping 通，但打不开共享文件夹</h3><p>检查 Windows 文件夹共享是否开启、共享名是否正确、防火墙是否允许专用网络中的文件共享，以及账户权限是否正确。Tailscale 负责设备间网络连接，不会自动帮你创建 Windows 共享目录。</p>
+<h3>电脑重启后无法访问</h3><p>检查 Tailscale 是否设置为开机启动、Windows 电源选项是否让电脑自动睡眠，以及网络是否恢复。</p>
+<p>这套方案适合自己访问家中电脑的文件。如果希望给家人提供网页端网盘、文件预览和分享链接，可以进一步搭建 Nextcloud；两者解决的问题不同。</p>
+<div class="editorial-sources"><b>官方资料</b><ul><li><a href="https://tailscale.com/docs/use-cases/personal-or-at-home-use/access-nas-media-file-servers" target="_blank" rel="noreferrer">Tailscale：远程访问 NAS 和文件共享</a></li><li><a href="https://tailscale.com/download" target="_blank" rel="noreferrer">Tailscale 下载</a></li></ul><p>说明：本文以 Windows 电脑共享文件夹为例。不同 Windows 版本、网络配置和路由器策略可能存在差异；第一次配置请先使用不含敏感内容的测试文件夹。</p></div></div>
+    </article>
+    <div class="editorial-end"><a href="../notes.html">← 返回全部笔记</a><span>像素与参数 · 记录真实实践</span></div>
+  </main>
+  <footer class="footer shell"><a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span><b>像素与参数<span class="orange">.</span></b><small>探索 AI，记录实践，创造更多可能。</small></span></a><div class="footer-center"><span>Built with curiosity.</span><span>© 2026 像素与参数</span></div><div class="footer-links"><a href="https://github.com/jiarus" target="_blank" rel="noreferrer">GH</a><a href="mailto:hello@example.com">✉</a></div></footer>
+  <script src="../app.js"></script>
+</body></html>

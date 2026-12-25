@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="用 Obsidian 和官方 Web Clipper 把网页文章保存成可搜索的本地 Markdown 笔记，建立简单、可迁移的个人资料库。">
+  <title>如何把几十篇网页文章整理成一个自己的知识库？ · 像素与参数</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../notes/editorial.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="header shell">
+    <a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span>像素与参数<span class="orange">.</span></span></a>
+    <button class="menu-toggle" aria-label="打开导航" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" aria-label="主导航"><a href="../index.html#home">首页</a><a href="../index.html#projects">项目</a><a href="../resources.html">免费资源</a><a href="../index.html#practice">实践</a><a class="active" href="../notes.html">笔记</a><a class="nav-cta" href="../index.html#about">关于我 <b>↗</b></a></nav>
+  </header>
+  <main class="editorial shell">
+    <div class="editorial-breadcrumb"><a href="../notes.html">笔记</a><span>/</span><span>个人知识库</span></div>
+    <article>
+      <header class="editorial-header">
+        <div class="editorial-meta"><span>个人知识库</span><i>·</i><span>操作教程</span><i>·</i><span>约 7 分钟</span></div>
+        <h1>如何把几十篇网页文章整理成一个自己的知识库？</h1>
+        <p class="editorial-deck">用 Obsidian 和官方 Web Clipper 把网页文章保存成可搜索的本地 Markdown 笔记，建立简单、可迁移的个人资料库。</p>
+        <div class="editorial-byline"><span class="byline-mark">P.</span><span><b>像素与参数</b><small>整理于 2026.12.24 · 根据项目官方文档整理</small></span></div>
+      </header>
+      <nav class="editorial-toc" aria-label="文章目录"><b>本文目录</b><a href="#tools">01. 需要准备什么</a><a href="#vault">02. 创建知识库</a><a href="#clipper">03. 安装网页剪藏插件</a><a href="#save">04. 保存网页文章</a><a href="#organize">05. 分类和搜索</a><a href="#limits">06. 使用边界</a></nav>
+      <div class="editorial-body"><div class="article-callout"><b>本文实践状态</b><p>当前版本：已根据项目官方文档整理操作步骤与注意事项。本文尚未标记为作者环境实测；后续完成实际操作后，会补充真实截图、环境信息、遇到的问题和验证结果。不同设备、账户和网络环境可能产生差异，请以实际操作结果为准。</p></div><p>收藏夹里可能有几十篇想以后再看的文章：AI 工具教程、行业分析、产品案例、技术文档。只把链接放进浏览器书签，过一段时间往往很难记起文章讲了什么，原网页也可能改版或失效。</p>
+<p>一个简单的办法是把文章正文保存到本地笔记库。这里使用 <strong>Obsidian + Obsidian Web Clipper</strong>：网页剪藏插件负责把当前网页提取并保存为 Markdown 文件，Obsidian 负责分类、搜索和阅读。剪藏内容保存在自己的本地 Vault 中。</p>
+<h2 id="tools">01. 需要准备什么</h2>
+<ul><li>Obsidian 桌面版：<a href="https://obsidian.md/download" target="_blank" rel="noreferrer">官方下载</a>。</li><li>浏览器：Chrome、Edge、Firefox 或 Safari 等受支持浏览器。</li><li>Obsidian Web Clipper：<a href="https://obsidian.md/clipper" target="_blank" rel="noreferrer">官方插件页面</a>。</li></ul>
+<p>这套方案不要求购买云服务。Obsidian 本地文件以 Markdown 为主，便于备份和迁移；但它不会自动替你把所有设备同步，跨设备同步需要单独配置同步方案。</p>
+<h2 id="vault">02. 创建自己的知识库</h2>
+<ol><li>安装并打开 Obsidian。</li><li>选择 <strong>Create new vault</strong>，给它起一个名字，例如 <code>My Knowledge</code>。</li><li>选择一个容易备份的位置，例如文档目录下的 <code>My Knowledge</code> 文件夹。</li><li>进入知识库后，先建立几个简单目录。</li></ol>
+<pre><code>My Knowledge/
+├─ 00-Inbox/       临时收集
+├─ 01-AI/          AI 与工具
+├─ 02-Work/        工作方法
+├─ 03-Tech/        技术资料
+└─ 99-Archive/     暂时不用的资料</code></pre>
+<p>一开始不要设计十几层分类。先把文章放进 Inbox，定期整理到少数几个主题目录里即可。</p>
+<h2 id="clipper">03. 安装网页剪藏插件</h2>
+<p>打开 Obsidian Web Clipper 官方页面，选择自己浏览器对应的扩展商店入口安装。安装后，点击浏览器工具栏中的 Web Clipper 图标，按照界面提示连接本地 Obsidian 知识库，并允许保存到指定 Vault。</p>
+<div class="editorial-visual-ref"><span class="visual-ref-kicker">官方安装与帮助</span><p>官方文档分别说明了浏览器扩展安装、网页剪藏、模板和隐私机制。</p><a href="https://obsidian.md/help/web-clipper" target="_blank" rel="noreferrer">阅读 Web Clipper 官方帮助 ↗</a></div>
+<h2 id="save">04. 保存网页文章</h2>
+<ol><li>在浏览器打开一篇需要保存的网页文章。</li><li>点击工具栏里的 Obsidian Web Clipper 图标。</li><li>检查插件提取出的标题和正文；如果只想保存一部分，可以先在网页中选中内容，再打开剪藏插件。</li><li>确认保存位置和模板，然后点击 <strong>Add to Obsidian</strong>。</li><li>切回 Obsidian，在刚才选定的目录中检查是否生成了 Markdown 笔记。</li></ol>
+<p>官方插件默认会尝试提取文章主体，尽量排除导航栏和其他无关内容。对于结构特殊的网站，可以选中文字后剪藏，或使用自定义模板调整保存字段。</p>
+<h2 id="organize">05. 给文章加标签，之后才能找得回来</h2>
+<p>建议每篇剪藏至少保留标题、原文链接、保存日期和 1～3 个标签。你可以在笔记开头添加类似的信息：</p>
+<pre><code>---
+source: https://example.com/article
+clipped: 2026-12-24
+tags:
+  - AI
+  - 工具教程
+status: unread
+---</code></pre>
+<p>阅读后把 <code>status</code> 改为 <code>read</code>，再补两三句话说明文章解决什么问题、哪些步骤值得复用。这样知识库就不只是网页仓库，还会逐渐积累自己的理解。</p>
+<p>搜索时直接使用 Obsidian 的搜索功能，先搜关键词，再结合标签缩小范围。例如检索“Cloudflare”，或只看 AI 相关笔记。文章标题尽量保留原意，不要只用“收藏 001”这样的名字。</p>
+<h2 id="limits">06. 使用边界：剪藏不等于永久保存整张网页</h2>
+<ul><li>剪藏结果取决于网页结构，有些站点正文可能提取不完整，需要手动选中或补充。</li><li>网页图片默认可能仍引用原始网络地址，不一定会下载到本地；如果图片很重要，应检查附件并按需保存。</li><li>登录后才能访问的内容、付费文章和受版权保护的内容，要遵守原网站的访问与使用规则，不要把整篇付费内容公开传播。</li><li>本地 Vault 不等于备份。建议把整个知识库定期备份到另一个磁盘或可靠的同步位置。</li></ul>
+<p>这套方法的目标不是把整个互联网都下载下来，而是把真正有用的文章保存成自己能搜索、能阅读、能继续整理的资料。</p>
+<div class="editorial-sources"><b>官方资料</b><ul><li><a href="https://obsidian.md/clipper" target="_blank" rel="noreferrer">Obsidian Web Clipper</a></li><li><a href="https://obsidian.md/help/web-clipper" target="_blank" rel="noreferrer">Web Clipper 帮助文档</a></li><li><a href="https://obsidian.md/help/web-clipper/capture" target="_blank" rel="noreferrer">剪藏网页的具体步骤</a></li><li><a href="https://obsidian.md/download" target="_blank" rel="noreferrer">Obsidian 下载</a></li></ul><p>说明：插件界面会随版本变化。本文按官方使用说明整理，实际剪藏效果受网页结构影响，建议先用几种不同网站测试，再批量导入旧收藏。</p></div></div>
+    </article>
+    <div class="editorial-end"><a href="../notes.html">← 返回全部笔记</a><span>像素与参数 · 记录真实实践</span></div>
+  </main>
+  <footer class="footer shell"><a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span><b>像素与参数<span class="orange">.</span></b><small>探索 AI，记录实践，创造更多可能。</small></span></a><div class="footer-center"><span>Built with curiosity.</span><span>© 2026 像素与参数</span></div><div class="footer-links"><a href="https://github.com/jiarus" target="_blank" rel="noreferrer">GH</a><a href="mailto:hello@example.com">✉</a></div></footer>
+  <script src="../app.js"></script>
+</body></html>

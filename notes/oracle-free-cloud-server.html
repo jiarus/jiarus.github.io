@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="Oracle Cloud Always Free 免费云服务器申请与创建教程，介绍 A1 ARM 实例、账号注册、SSH 连接和常见问题。">
+  <title>Oracle Cloud 免费云服务器申请教程 · 像素与参数</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../notes/editorial.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="header shell">
+    <a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span>像素与参数<span class="orange">.</span></span></a>
+    <button class="menu-toggle" aria-label="打开导航" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" aria-label="主导航">
+      <a href="../index.html#home">首页</a><a href="../index.html#projects">项目</a><a href="../resources.html">免费资源</a><a href="../index.html#practice">实践</a><a class="active" href="../notes.html">笔记</a><a class="nav-cta" href="../index.html#about">关于我 <b>↗</b></a>
+    </nav>
+  </header>
+
+  <main class="editorial shell">
+    <div class="editorial-breadcrumb"><a href="../notes.html">笔记</a><span>/</span><span>免费云资源</span></div>
+    <article>
+      <header class="editorial-header">
+        <div class="editorial-meta"><span>FREE CLOUD</span><i>·</i><span>实用教程</span><i>·</i><span>约 8 分钟</span></div>
+        <h1>Oracle Cloud 免费云服务器申请教程：从注册到创建 Linux 实例</h1>
+        <p class="editorial-deck">不想每个月为一台 VPS 付费？Oracle Cloud 的 Always Free 套餐值得了解。本文把注册、选择配置、创建实例和 SSH 连接串起来，也把容易忽略的限制提前说清楚。</p>
+        <div class="editorial-byline"><span class="byline-mark">P.</span><span><b>像素与参数</b><small>整理于 2026.12.24 · 以 Oracle 官方文档为准</small></span></div>
+      </header>
+
+      <nav class="editorial-toc" aria-label="文章目录">
+        <b>本文目录</b>
+        <a href="#what-you-get">01. 免费额度是什么</a>
+        <a href="#signup">02. 注册账号</a>
+        <a href="#create">03. 创建云服务器</a>
+        <a href="#connect">04. SSH 连接</a>
+        <a href="#troubleshoot">05. 常见问题</a>
+        <a href="#limits">06. 使用前要知道的限制</a>
+      </nav>
+
+      <div class="editorial-body">
+        <p>如果你想要一台长期运行的 Linux 服务器，用来部署个人网站、跑 Docker、测试服务或者学习 Linux，Oracle Cloud 的免费套餐可以列入候选。</p>
+        <p>它最吸引人的地方，是提供了基于 ARM 架构的 Ampere A1 计算资源。符合免费额度的账户，每月有总计 <strong>1,500 OCPU 小时和 9,000 GB 内存小时</strong>，相当于持续运行一台 <strong>2 OCPU、12 GB 内存</strong>的实例。这个额度是整个账户共享的，不是每台机器各有一份。</p>
+        <p>先打个预防针：免费额度不代表一定能申请成功。注册审核、银行卡验证和所在 Home Region 的资源库存都会影响结果。不要把它理解成“点一下就能领到”。</p>
+
+        <h2 id="what-you-get">01. Oracle 免费套餐能拿到什么？</h2>
+        <p>Oracle Cloud Free Tier 里有两种东西：一种是有期限的试用额度，另一种是长期提供、但有资源上限的 Always Free。我们这篇主要关注后者。</p>
+        <ul>
+          <li><strong>Ampere A1 ARM 实例：</strong>每月合计 2 OCPU、12 GB 内存的免费额度。</li>
+          <li><strong>AMD Micro 实例：</strong>最多 2 台 VM.Standard.E2.1.Micro，每台 1/8 OCPU、1 GB 内存。</li>
+          <li><strong>块存储：</strong>总计 200 GB，启动盘和额外块存储一起计算。</li>
+        </ul>
+        <p>这里最值得关注的是 A1。12 GB 内存对个人实验环境比较友好，但它是 ARM 架构。大多数主流 Linux 软件和 Docker 镜像已经支持 ARM64，不过一些只提供 x86 二进制文件的程序可能无法直接运行，部署前要先确认镜像架构。</p>
+        <p>官方资源清单会更新，实际以控制台中带有 <code>Always Free-eligible</code> 标记的资源为准：<a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm" target="_blank" rel="noreferrer">Always Free Resources</a>。</p>
+
+        <h2 id="signup">02. 注册 Oracle Cloud 账号</h2>
+        <p>打开 Oracle Cloud Free Tier 页面，点击免费开始注册：</p>
+        <aside class="editorial-visual-ref"><span class="visual-ref-kicker">界面截图参考 · 账号注册</span><p>Oracle 官方入门教程按注册顺序展示了国家与邮箱填写、邮箱验证、账号信息和 Home Region 选择等界面。</p><a href="https://docs.oracle.com/en/learn/get-started-with-oci-and-oci-console/" target="_blank" rel="noreferrer">打开官方注册图文教程，查看步骤截图 ↗</a></aside>
+        
+        <p><a class="editorial-link" href="https://www.oracle.com/cloud/free/" target="_blank" rel="noreferrer">https://www.oracle.com/cloud/free/ ↗</a></p>
+        <p>按页面要求填写国家或地区、姓名、邮箱和密码，并完成邮箱验证。建议使用长期稳定、能够正常收信的邮箱，信息按真实情况填写。</p>
+
+        <h3>选择 Home Region 时别太随意</h3>
+        <figure class="editorial-step-note"><div class="step-note-index">SCREENSHOT 01</div><figcaption><strong>Home Region 选择界面</strong><span>注册时选择的主区域会影响 Always Free 计算资源的创建位置。官方教程包含对应页面示意，选择前建议先对照确认。</span><a href="https://docs.oracle.com/en/learn/get-started-with-oci-and-oci-console/" target="_blank" rel="noreferrer">查看 Oracle 官方截图 ↗</a></figcaption></figure>
+        
+        <p>注册流程会让你选择 Home Region（主区域）。Always Free 的计算实例需要创建在账号的主区域，后续并不是想换就能直接把免费资源迁移过去。因此最好先考虑自己的使用场景、网络延迟和区域资源情况，再做选择。</p>
+        <p>网上经常有人分享“某个区域更容易开出机器”，但资源库存会变化，别把别人的成功经验当成保证。</p>
+
+        <h3>银行卡验证</h3>
+        <p>Oracle 注册通常需要手机号和信用卡或符合要求的借记卡，用于身份验证。可能出现临时预授权，具体以银行和 Oracle 的处理为准。不要使用虚假身份、未经本人同意的支付方式或批量注册账号来绕过验证。</p>
+        <p>Oracle 官方说明：<a href="https://www.oracle.com/cloud/free/faq/" target="_blank" rel="noreferrer">Free Tier FAQ ↗</a>。</p>
+
+        <h2 id="create">03. 创建一台 Always Free 云服务器</h2>
+        <p>账号可以正常登录后，进入 <a href="https://cloud.oracle.com/" target="_blank" rel="noreferrer">Oracle Cloud Console</a>。从左上角菜单进入 <strong>Compute → Instances</strong>，点击 <strong>Create Instance</strong>。</p>
+
+        <h3>第一步：填写实例名称</h3>
+        <p>例如 <code>my-free-server</code>。名称只是方便识别，按自己的用途命名即可。</p>
+
+        <h3>第二步：选择操作系统镜像</h3>
+        <p>可以选择 Ubuntu 或 Oracle Linux。初次使用、准备部署常见开源服务的话，Ubuntu 的资料通常更容易找。选择时留意镜像旁边是否有 <code>Always Free-eligible</code> 标记。</p>
+
+        <h3>第三步：选择实例规格</h3>
+        <figure class="editorial-step-note"><div class="step-note-index">SCREENSHOT 02</div><figcaption><strong>选择 Ampere A1.Flex 规格</strong><span>重点确认 Shape 为 VM.Standard.A1.Flex，并核对 OCPU、内存以及 Always Free Eligible 标识。官方教程中有实例规格选择界面的截图。</span><a href="https://docs.oracle.com/en/learn/oci_graalvm_ampere_a1/" target="_blank" rel="noreferrer">查看 A1 规格选择截图 ↗</a></figcaption></figure>
+        
+        <p>在 Shape 配置中选择 <code>VM.Standard.A1.Flex</code>，它是 Ampere A1 ARM 实例。可以先按下面的配置尝试：</p>
+        <pre><code>Shape: VM.Standard.A1.Flex
+OCPU:  2
+Memory: 12 GB</code></pre>
+        <p>如果资源库存不够，也可以尝试降低配置，例如 1 OCPU + 6 GB。注意，多个 A1 实例的 OCPU 和内存需要合计，不能每台都单独使用完整免费额度。</p>
+
+        <h3>第四步：配置 SSH 密钥</h3>
+        <figure class="editorial-step-note"><div class="step-note-index">SCREENSHOT 03</div><figcaption><strong>生成并下载 SSH 密钥</strong><span>创建实例时选择生成密钥对，并分别保存 Private Key 和 Public Key。官方实例创建教程展示了密钥生成与下载区域。</span><a href="https://docs.oracle.com/en/learn/first-oci-linux-instance/" target="_blank" rel="noreferrer">查看 SSH 密钥步骤截图 ↗</a></figcaption></figure>
+        
+        <p>创建实例时需要提供 SSH 公钥。没有密钥的话，可以在创建页面选择生成密钥对，并下载私钥文件。私钥要妥善保存：Oracle 不会替你保管一份可随时重新下载的私钥。</p>
+        <p><strong>不要把私钥上传到 GitHub，也不要通过聊天工具发给别人。</strong>如果丢失私钥，后续登录可能需要额外的恢复操作。</p>
+
+        <h3>第五步：检查网络配置</h3>
+        <p>如果希望从自己的电脑直接 SSH 连接，需要实例有公网 IP，并且所在子网和安全规则允许 SSH 流量进入。创建时可以使用控制台提供的基础网络配置，但不要跳过检查。</p>
+        <p>最后再确认一次：实例规格、镜像、启动盘和其他资源是否符合 Always Free 条件。确认无误后点击 Create，等待实例状态变为 <code>RUNNING</code>。</p>
+
+        <h2 id="connect">04. 使用 SSH 连接服务器</h2>
+        <aside class="editorial-visual-ref"><span class="visual-ref-kicker">界面截图参考 · 实例详情</span><p>实例启动后，官方教程会展示实例状态、登录用户名和 Public IPv4 地址所在的详情页面，可对照找到连接所需信息。</p><a href="https://docs.oracle.com/en/learn/first-oci-linux-instance/" target="_blank" rel="noreferrer">打开官方实例详情截图 ↗</a></aside>
+        
+        <p>实例启动后，在详情页找到 Public IP Address。Windows 可以使用 PowerShell 或 Windows Terminal；macOS 和 Linux 可以直接打开终端。</p>
+        <p>假设私钥文件名为 <code>oracle.key</code>，公网 IP 是 <code>1.2.3.4</code>，系统镜像为 Ubuntu：</p>
+        <pre><code>ssh -i oracle.key ubuntu@1.2.3.4</code></pre>
+        <p>如果使用 Oracle Linux，默认登录用户名通常是 <code>opc</code>；Ubuntu 通常是 <code>ubuntu</code>。</p>
+        <p>在 macOS、Linux 或 WSL 中，如果提示私钥权限过于开放，可以执行：</p>
+        <pre><code>chmod 400 oracle.key</code></pre>
+        <p>第一次连接时，终端可能会询问是否信任目标主机，核对 IP 后输入 <code>yes</code> 即可。官方步骤可以参考：<a href="https://docs.oracle.com/en-us/iaas/Content/Compute/tutorials/first-linux-instance/overview.htm" target="_blank" rel="noreferrer">Launching Your First Linux Instance ↗</a>。</p>
+
+        <h2 id="troubleshoot">05. 创建或连接失败，先检查这些地方</h2>
+        <h3>提示 Out of host capacity</h3>
+        <p>这通常表示当前 Home Region 暂时没有可分配的对应实例资源，不代表账号一定不能使用免费套餐。可以尝试其他可用性域（如果该区域提供），或者过一段时间再试。不要为了绕过提示就随手升级付费账户。</p>
+
+        <h3>没有公网 IP</h3>
+        <p>检查实例详情页是否分配了 Public IP Address，同时确认实例所在子网是否为公有子网。没有公网入口时，不能直接从本地电脑通过公网 SSH 连接。</p>
+
+        <h3>SSH 一直超时</h3>
+        <p>检查网络安全规则是否允许 TCP 22 端口进入。能限制来源地址时，尽量只放行自己的公网 IP，不建议长期对所有来源开放 SSH。</p>
+
+        <h3>Permission denied</h3>
+        <p>检查私钥是否与创建实例时配置的公钥匹配、登录用户名是否正确，以及私钥文件权限是否符合要求。Ubuntu 和 Oracle Linux 的默认用户名不同，别混用了。</p>
+
+        <h2 id="limits">06. 使用前必须知道的限制</h2>
+        <h3>免费资源不是所有资源都免费</h3>
+        <p>只有明确标记为 Always Free-eligible、且使用量没有超过免费额度的资源，才属于免费范围。试用期内创建的其他付费资源，在试用结束后可能被回收；不要因为账号叫 Free Tier，就默认控制台里的每项资源都不会收费。</p>
+
+        <h3>闲置实例可能被回收</h3>
+        <p>Oracle 官方有闲置计算实例回收机制。对于 Always Free 实例，如果连续 7 天满足官方定义的低利用率条件，可能被判定为闲置并回收。A1 的判断还包括内存利用率。因此它不适合创建后长期完全不使用的场景。具体阈值以官方文档为准。</p>
+
+        <h3>免费账号也需要保持活跃</h3>
+        <p>Oracle 文档还说明，免费账号如果连续 30 天或更长时间没有使用，可能被视为弃用账号并进入暂停或终止处理流程。不要把“Always Free”理解为账号和资源永远不会受到管理规则影响。</p>
+
+        <h3>不要为了免费额度开通不必要的付费服务</h3>
+        <p>如果只是使用 Always Free 资源，没有必要为了创建免费实例而主动升级账户。创建其他云服务前，先查看价格、免费额度和计费单位；用完后及时删除不再需要的资源。</p>
+
+        <h2>最后：拿到服务器后，可以拿它做什么？</h2>
+        <p>如果顺利创建了 A1 实例，它可以作为一台个人 Linux 实验机：部署个人网站、运行 Nginx 和 Docker、搭建轻量 API 服务、跑定时任务，或者用来学习 Linux 和云平台。</p>
+        <p>对个人开发者来说，免费云资源的价值不只是省下一笔 VPS 费用，更重要的是能把自己的部署环境、自动化脚本和小项目真正跑起来。不过在部署具体项目之前，记得检查 ARM64 兼容性和资源需求。</p>
+        <p>我的建议是先把账号注册、实例创建和 SSH 登录这三件事跑通，再决定要在上面部署什么。不要为了“薅羊毛”一次性开一堆用不上的服务。</p>
+
+        <div class="editorial-sources">
+          <b>官方资料与入口</b>
+          <ul>
+            <li><a href="https://www.oracle.com/cloud/free/" target="_blank" rel="noreferrer">Oracle Cloud Free Tier</a></li>
+            <li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm" target="_blank" rel="noreferrer">Always Free Resources</a></li>
+            <li><a href="https://www.oracle.com/cloud/free/faq/" target="_blank" rel="noreferrer">Oracle Free Tier FAQ</a></li>
+            <li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/tutorials/first-linux-instance/overview.htm" target="_blank" rel="noreferrer">Launching Your First Linux Instance</a></li>
+          </ul>
+          <p>说明：本文依据 Oracle 官方公开文档整理，控制台界面、免费额度、注册要求和资源库存可能变化，请以注册页面及控制台实时显示为准。本文不是 Oracle 官方教程，也不保证每个账号都能成功申请到实例。</p>
+        </div>
+      </div>
+    </article>
+    <div class="editorial-end"><a href="../notes.html">← 返回全部笔记</a><span>像素与参数 · 记录真实实践</span></div>
+  </main>
+
+  <footer class="footer shell">
+    <a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span><b>像素与参数<span class="orange">.</span></b><small>探索 AI，记录实践，创造更多可能。</small></span></a>
+    <div class="footer-center"><span>Built with curiosity.</span><span>© 2026 像素与参数</span></div>
+    <div class="footer-links"><a href="https://github.com/jiarus" target="_blank" rel="noreferrer">GH</a><a href="mailto:hello@example.com">✉</a></div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

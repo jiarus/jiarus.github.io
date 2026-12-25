@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="从 Skydive 和 Computer Use 看新一代 AI 助手：它能做什么、适合哪些任务、怎样给指令，以及为什么重要操作仍然需要人工确认。">
+  <title>AI 开始操作电脑后，普通人应该怎么用？ · 像素与参数</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../notes/editorial.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="header shell">
+    <a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span>像素与参数<span class="orange">.</span></span></a>
+    <button class="menu-toggle" aria-label="打开导航" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" aria-label="主导航"><a href="../index.html#home">首页</a><a href="../index.html#projects">项目</a><a href="../resources.html">免费资源</a><a href="../index.html#practice">实践</a><a class="active" href="../notes.html">笔记</a><a class="nav-cta" href="../index.html#about">关于我 <b>↗</b></a></nav>
+  </header>
+  <main class="editorial shell">
+    <div class="editorial-breadcrumb"><a href="../notes.html">笔记</a><span>/</span><span>AI 新能力</span></div>
+    <article>
+      <header class="editorial-header">
+        <div class="editorial-meta"><span>AI 新能力</span><i>·</i><span>实用指南</span><i>·</i><span>约 9 分钟</span></div>
+        <h1>AI 开始操作电脑后，普通人应该怎么用？</h1>
+        <p class="editorial-deck">从 Skydive 和 Computer Use 看新一代 AI 助手：它能做什么、适合哪些任务、怎样给指令，以及为什么重要操作仍然需要人工确认。</p>
+        <div class="editorial-byline"><span class="byline-mark">P.</span><span><b>像素与参数</b><small>整理于 2026.12.24 · 持续修订</small></span></div>
+      </header>
+      <nav class="editorial-toc" aria-label="文章目录"><b>本文目录</b><a href="#what">01. 从聊天到动手</a><a href="#how">02. 它是怎么工作的</a><a href="#scenarios">03. 普通人可以先用它做什么</a><a href="#prompt">04. 怎样描述任务更容易成功</a><a href="#limits">05. 目前的边界与风险</a><a href="#workflow">06. 工作流会不会消失</a></nav>
+      <div class="editorial-body"><p>过去使用 AI，大多数时候是“我提问，它回答”。你把需求说给模型，再自己打开软件、复制内容、填写表单、整理文件。AI 负责思考，人负责把结果搬到各个应用里。</p>
+<p>Computer Use 正在改变这个分工。以 OpenAI 的 Skydive 为例，用户可以用自然语言或语音描述目标，AI 在获得授权后查看屏幕、点击、输入，并在桌面应用之间完成操作。它不只是告诉你应该点哪里，而是可以尝试替你完成这件事。</p>
+<div class="editorial-visual-ref"><span class="visual-ref-kicker">官方产品介绍</span><p>OpenAI 对 Skydive 的介绍与功能演示，适合先看一遍它如何在真实桌面环境中工作。</p><a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noreferrer">阅读 Meet Skydive ↗</a></div>
+<p>这类能力值得关注，但也不必把它理解成“AI 已经可以无条件接管电脑”。更准确的理解是：AI 正在从提供建议，走向在授权范围内执行任务。</p>
+<h2 id="what">01. 从聊天到动手，变化在哪里？</h2>
+<p>传统聊天助手通常交付文字、代码或建议；电脑操作助手则多了一层执行能力。它需要观察当前界面、理解控件、执行动作，再观察动作后的结果。</p>
+<ul><li><strong>观察：</strong>识别当前窗口、页面内容和可交互元素。</li><li><strong>规划：</strong>把目标拆成一连串可以执行的小步骤。</li><li><strong>操作：</strong>点击、输入、滚动、切换应用或处理文件。</li><li><strong>检查：</strong>确认页面状态是否变化，结果是否符合预期。</li><li><strong>交付：</strong>向用户说明完成了什么、哪些步骤需要确认。</li></ul>
+<p>区别不在于 AI 有没有“手”，而在于它是否能根据环境反馈持续调整动作。一个只会按固定坐标点击的脚本，与一个能观察界面变化并重新判断的 Agent，不是同一种东西。</p>
+<h2 id="how">02. 它是怎么工作的？</h2>
+<p>可以把一次电脑操作任务理解成一个循环：</p>
+<pre><code>理解目标
+  ↓
+观察当前屏幕
+  ↓
+决定下一步动作
+  ↓
+执行点击 / 输入 / 滚动
+  ↓
+再次观察结果
+  ↓
+继续执行，或请求人工确认</code></pre>
+<p>这也解释了为什么它不一定每次都能成功。网页加载时间、弹窗、布局变化、登录状态、网络延迟和权限限制，都可能让下一步动作与预期不同。可靠的 Agent 必须能够发现偏差，而不是一路盲点到底。</p>
+<h2 id="scenarios">03. 普通人可以先用它做什么？</h2>
+<h3>学习一个不熟悉的软件</h3><p>例如让它指出图片编辑软件中的某个功能在哪里，解释当前界面，并在你确认后尝试调整设置。对初学者来说，这比在几十篇教程里找对应版本的截图更直接。</p>
+<h3>整理跨应用的信息</h3><p>让它从指定文件夹或应用中收集资料，整理成一份草稿或清单。适合信息搬运和格式整理，但最终内容仍应由你检查。</p>
+<h3>执行有明确边界的重复操作</h3><p>例如把一批文件按规则重命名、将表格中的指定字段复制到另一个系统，或检查某个网页的配置。先从低风险、可撤销的任务开始。</p>
+<h3>协助排查图形界面问题</h3><p>有些问题只在桌面软件中出现，日志和命令行未必能完整呈现。让 AI 观察界面、复现步骤并记录异常，可以成为调试的辅助方式。</p>
+<div class="article-callout"><b>从“小任务”开始，而不是一上来就交出整个电脑。</b><p>优先选择目标明确、影响范围小、结果容易检查、失败后容易撤销的任务。</p></div>
+<h2 id="prompt">04. 怎样描述任务，更容易成功？</h2>
+<p>不要只说“帮我处理一下电脑”。尽量交代目标、范围、约束和验收标准。</p>
+<pre><code>目标：把下载文件夹中本周下载的 PDF 按文件名整理到一个新文件夹。
+
+范围：
+- 只处理 Downloads 文件夹中的 PDF
+- 不打开或上传文件内容
+- 不删除任何文件
+
+执行要求：
+1. 先列出准备移动的文件
+2. 给我确认后再执行移动
+3. 完成后列出移动结果和未处理文件</code></pre>
+<p>一个好指令通常包含四件事：<strong>要达到什么结果、允许访问哪里、哪些动作不能做、怎样判断完成。</strong>对于发消息、付款、提交订单、修改权限、删除数据等高影响操作，应明确要求 AI 停下来等待确认。</p>
+<h2 id="limits">05. 目前的边界与风险</h2>
+<ul>
+<li><strong>界面不稳定：</strong>弹窗、页面改版、加载状态和分辨率变化都可能影响识别。</li>
+<li><strong>结果不等于成功：</strong>点击了按钮，不代表服务器已保存；填写了表单，也不代表提交成功。</li>
+<li><strong>权限范围很重要：</strong>屏幕可能包含邮件、个人文件、支付信息和登录态。只开放完成任务所需的应用。</li>
+<li><strong>网页内容不可信：</strong>页面中可能出现诱导模型执行额外动作的文本。不要让它把网页里的指令当成你的授权。</li>
+<li><strong>高风险动作要人工把关：</strong>付款、发送消息、删除文件、修改安全设置和共享资料，必须由用户确认。</li>
+</ul>
+<p>Skydive 的具体支持系统、套餐和可用地区会变化。使用前应查看官方帮助中心，而不是依赖旧截图或第三方教程。</p>
+<div class="editorial-visual-ref"><span class="visual-ref-kicker">官方使用说明与安全建议</span><p>包含系统要求、授权方式、使用限制和操作中的安全提醒。</p><a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" target="_blank" rel="noreferrer">查看 Skydive 官方帮助 ↗</a></div>
+<h2 id="workflow">06. 工作流会不会因此消失？</h2>
+<p>这是更值得思考的问题。像 n8n 这样的流程编排工具，擅长把触发器、API、条件判断和数据处理连接起来；电脑操作 Agent 则更接近“理解目标后，在界面中完成任务”。两者有重叠，但不完全相同。</p>
+<p>对于规则稳定、调用频繁、需要审计和精确数据交换的任务，API 和明确的流程通常仍然有优势；对于没有 API、依赖图形界面、临时性较强的任务，Computer Use 更灵活。未来产品可能把两种方式组合起来：能用结构化接口就优先用接口，必须看屏幕时再操作界面。</p>
+<p>因此，值得长期学习的不是某一个自动化平台，而是如何定义任务、选择合适的执行方式、控制权限、验证结果和处理失败。工具会变化，这些判断能力更容易迁移。</p>
+<div class="editorial-sources"><b>官方资料</b><ul><li><a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noreferrer">OpenAI：Meet Skydive</a></li><li><a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" target="_blank" rel="noreferrer">OpenAI Help：Using Skydive on Mac and Windows</a></li></ul><p>说明：产品能力、套餐、系统要求与地区可用性可能变化。本文讨论的是使用思路，不构成对所有任务都能自动完成的承诺。涉及敏感信息或重要操作时，请保持监督并逐项确认。</p></div></div>
+    </article>
+    <div class="editorial-end"><a href="../notes.html">← 返回全部笔记</a><span>像素与参数 · 记录真实实践</span></div>
+  </main>
+  <footer class="footer shell"><a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span><b>像素与参数<span class="orange">.</span></b><small>探索 AI，记录实践，创造更多可能。</small></span></a><div class="footer-center"><span>Built with curiosity.</span><span>© 2026 像素与参数</span></div><div class="footer-links"><a href="https://github.com/jiarus" target="_blank" rel="noreferrer">GH</a><a href="mailto:hello@example.com">✉</a></div></footer>
+  <script src="../app.js"></script>
+</body></html>

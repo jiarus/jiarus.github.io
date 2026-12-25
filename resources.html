@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="免费资源实验室：通过真实教程、部署实践和踩坑记录，教你低成本搭建网站与使用 AI 工具。">
+  <title>免费资源实验室 · 像素与参数</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="resources.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="header shell">
+    <a class="brand" href="index.html#home" aria-label="像素与参数首页">
+      <span class="brand-mark">P<span>.</span></span><span>像素与参数<span class="orange">.</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="打开导航" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" aria-label="主导航">
+      <a class="nav-link" href="index.html#home">首页</a><a class="nav-link" href="index.html#projects">项目</a><a class="nav-link active" href="resources.html">免费资源</a><a class="nav-link" href="index.html#practice">实践</a><a class="nav-link" href="notes.html">笔记</a><a class="nav-cta" href="index.html#about">关于我 <b>↗</b></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="lab-hero shell">
+      <div class="lab-hero-copy">
+        <div class="eyebrow"><span>/</span> FREE RESOURCE LAB <i>·</i> FIELD GUIDE 001</div>
+        <h1>免费不是目的，<br><em>把东西真正搭起来。</em></h1>
+        <p>这里记录我亲自尝试过的免费资源、低成本工具和部署方案。不是简单收藏链接，而是把选择过程、操作步骤、限制和踩坑经验讲清楚。</p>
+        <div class="lab-hero-meta"><span><i></i> 实践型教程</span><span>从一个真实问题开始</span><span>持续补充与修订</span></div>
+      </div>
+      <div class="lab-hero-visual" aria-label="网站从本地代码发布到互联网的示意">
+        <div class="browser-frame">
+          <div class="browser-bar"><span></span><span></span><span></span><div>my-first-website.dev</div><b>↗</b></div>
+          <div class="browser-preview">
+            <div class="preview-side"><small>PERSONAL SPACE</small><b>把想法<br><em>放到网上。</em></b><i></i><span>PROJECTS&nbsp;&nbsp; NOTES&nbsp;&nbsp; ABOUT</span></div>
+            <div class="preview-orb"></div>
+            <div class="preview-footer"><span>HTML / CSS / JS</span><span>DEPLOYED</span></div>
+          </div>
+        </div>
+        <div class="deploy-route"><span>LOCAL FILES</span><i>↗</i><span>GIT REPOSITORY</span><i>↗</i><b>LIVE WEBSITE</b></div>
+        <div class="lab-visual-index">01 / BUILD & DEPLOY</div>
+      </div>
+    </section>
+
+    <section class="guide-feature shell" id="first-guide">
+      <div class="guide-feature-aside"><span class="issue-number">01</span><span class="resource-kicker">FIRST PRACTICE</span><span class="aside-rule"></span><span class="aside-note">从零开始<br>不先买服务器</span></div>
+      <article class="guide-feature-main">
+        <div class="guide-meta"><span>建站入门</span><span>约 15 分钟阅读</span><span>适合零基础</span></div>
+        <h2>不买服务器，普通人如何搭建自己的个人网站？</h2>
+        <p class="guide-lead">如果你只是想有一个个人主页、作品集、项目介绍页或技术笔记站，第一步通常不是租一台云服务器。对于纯静态网站，托管平台就能帮你完成发布。</p>
+        <div class="guide-feature-bottom"><div class="guide-tags"><span>免费托管</span><span>GitHub</span><span>Cloudflare Pages</span></div><a href="#tutorial" class="guide-read">从头开始看 <b>↓</b></a></div>
+      </article>
+    </section>
+
+    <section class="guide-body shell" id="tutorial">
+      <article class="guide-article">
+        <div class="article-kicker">01 / BEFORE YOU START</div>
+        <h2 id="site-type">先判断：你的网站需要什么？</h2>
+        <p>很多人一想到“搭网站”，就先去买服务器、配置 Linux、安装 Nginx。其实这一步经常可以省掉。先看网站有没有后端逻辑：</p>
+        <div class="site-type-table">
+          <div class="site-type-row"><span class="type-mark static">01</span><div><b>个人主页、作品集、博客、文档</b><p>主要由 HTML、CSS、JavaScript 和图片组成。通常可以使用静态网站托管。</p></div><strong>先选静态托管</strong></div>
+          <div class="site-type-row"><span class="type-mark dynamic">02</span><div><b>登录、会员、订单、数据写入、复杂 API</b><p>需要数据库、服务端逻辑或后台任务。可以采用前端托管 + 后端服务，也可以使用云服务器。</p></div><strong>需要后端能力</strong></div>
+          <div class="site-type-row"><span class="type-mark heavy">03</span><div><b>长期运行的服务、定时任务、特殊网络环境</b><p>需要持续进程、系统级配置或较高控制权时，再考虑 VPS / 云服务器。</p></div><strong>再考虑服务器</strong></div>
+        </div>
+        <div class="article-callout"><b>我的建议</b><p>第一次做个人网站，先从静态托管开始。把页面发布出来，再根据真实需求增加数据库、API 或服务器，不要一开始就把架构做复杂。</p></div>
+
+        <div class="article-kicker">02 / CHOOSE A HOST</div>
+        <h2 id="host-choice">免费托管平台怎么选？</h2>
+        <p>下面三个平台都能发布静态网站，但各自的产品生态和使用边界不同。不要只看“免费”两个字，先按自己的场景选。</p>
+        <div class="platform-compare">
+          <div class="platform-row platform-head"><span>平台</span><span>更适合</span><span>选择理由</span><span>官方资料</span></div>
+          <div class="platform-row"><b>Cloudflare Pages</b><span>个人站、文档、静态前端</span><span>与 Cloudflare 域名、DNS、边缘服务结合方便</span><a href="https://developers.cloudflare.com/pages/" target="_blank" rel="noreferrer">文档 ↗</a></div>
+          <div class="platform-row"><b>GitHub Pages</b><span>开源项目、文档、简单主页</span><span>从仓库直接发布，适合与代码放在一起管理</span><a href="https://docs.github.com/en/pages" target="_blank" rel="noreferrer">文档 ↗</a></div>
+          <div class="platform-row"><b>Vercel Hobby</b><span>前端项目、Next.js 原型</span><span>Git 预览部署体验好，前端框架支持丰富</span><a href="https://vercel.com/docs/plans/hobby" target="_blank" rel="noreferrer">计划说明 ↗</a></div>
+        </div>
+        <p class="small-note">免费计划的用途、用量限制和商业使用条款可能调整。正式使用前，请以各平台官方说明为准；免费计划不等于无限资源或生产级 SLA。</p>
+
+        <div class="article-kicker">03 / STEP BY STEP</div>
+        <h2 id="deploy-steps">以 Cloudflare Pages 为例，完成第一次部署</h2>
+        <p>如果你已经有 GitHub 账号，可以把网站代码放进仓库，再让托管平台从仓库读取并自动发布。日后修改代码、推送提交，就能触发下一次部署。</p>
+        <div class="deploy-steps">
+          <div class="deploy-step"><span>01</span><div><b>准备一个最简单的网站</b><p>至少有一个 <code>index.html</code>。可以先用纯 HTML/CSS，也可以使用 Vite、Astro 等构建工具。第一次不必急着上框架。</p><div class="code-line"><i>project/</i><b>index.html</b><b>styles.css</b><b>assets/</b></div></div></div>
+          <div class="deploy-step"><span>02</span><div><b>创建 GitHub 仓库并上传代码</b><p>建议把网站源码独立放在一个仓库。提交前检查不要包含 API Key、密码、私钥、数据库连接串等敏感信息。</p><div class="code-line"><i>git</i><b>add .</b><b>commit</b><b>push</b></div></div></div>
+          <div class="deploy-step"><span>03</span><div><b>在 Cloudflare Pages 连接仓库</b><p>进入 Workers & Pages，创建 Pages 项目，选择连接 Git 仓库，指定仓库和生产分支（例如 <code>main</code>）。</p><div class="settings-snippet"><span>Framework preset</span><b>None</b><span>Build command</span><b>留空（纯静态 HTML）</b><span>Build output directory</span><b>index.html 所在目录</b></div></div></div>
+          <div class="deploy-step"><span>04</span><div><b>部署并检查页面</b><p>等待首次部署完成，打开平台分配的 <code>pages.dev</code> 地址。检查首页、图片、CSS、手机适配和外部链接，再考虑绑定自己的域名。</p><div class="success-line"><i></i> DEPLOYMENT COMPLETE <span>→</span> YOUR WEBSITE IS LIVE</div></div></div>
+        </div>
+        <div class="article-callout"><b>关于 Private 仓库</b><p>源码仓库可以保持 Private。部署平台需要通过它自己的 GitHub App 获得仓库访问权限；访客访问部署后的网站，并不意味着他们能看到你的源代码。</p></div>
+
+        <div class="article-kicker">04 / THINGS I LEARNED</div>
+        <h2 id="pitfalls">第一次部署，最容易卡在这些地方</h2>
+        <div class="pitfall-list">
+          <div><span>01</span><b>首页文件不在输出目录</b><p>部署成功却出现 404，先检查输出目录里是否真的有 <code>index.html</code>，不要只看构建日志有没有报错。</p></div>
+          <div><span>02</span><b>把静态托管当成完整服务器</b><p>静态托管不会自动运行你的 Java 服务、定时任务或数据库。需要后端能力时，要单独设计 API、Functions 或数据库。</p></div>
+          <div><span>03</span><b>本地能打开，线上图片却丢了</b><p>检查文件路径大小写、相对路径和资源是否提交到 Git。Linux 构建环境通常区分大小写。</p></div>
+          <div><span>04</span><b>把密钥写进前端代码</b><p>浏览器里的 JavaScript 对访客可见。API Key 等秘密应放在服务端环境变量或安全的密钥管理服务中。</p></div>
+        </div>
+
+        <div class="article-kicker">05 / THE TAKEAWAY</div>
+        <h2>先发布，再慢慢升级。</h2>
+        <p>对个人主页、项目展示和技术笔记来说，先用免费静态托管上线，是一个成本低、维护简单的起点。等你真的需要登录、数据写入、定时任务或服务端逻辑，再增加对应能力。</p>
+        <p>我更愿意把省下来的时间用在内容、产品和实际体验上，而不是一开始就维护一台暂时用不到的服务器。</p>
+      </article>
+
+      <aside class="guide-aside">
+        <div class="aside-sticky">
+          <div class="aside-box aside-toc">
+            <span class="resource-kicker">IN THIS GUIDE</span>
+            <b>本篇目录</b>
+            <a href="#site-type">从网站类型开始</a>
+            <a href="#host-choice">选择托管平台</a>
+            <a href="#deploy-steps">四步完成部署</a>
+            <a href="#pitfalls">常见问题与避坑</a>
+          </div>
+          <div class="aside-box author-note">
+            <span class="resource-kicker">LAB NOTE</span>
+            <p>这里的每一篇内容，都应该来自一次实际尝试：做过、测过、踩过坑，再把有用的部分整理出来。</p>
+            <span class="author-sign">像素与参数 / 实践记录</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="next-experiments shell">
+      <div class="next-head"><div><span class="resource-kicker">NEXT EXPERIMENTS</span><h2>下一步，还想把这些问题弄明白<span class="orange">.</span></h2></div><span class="next-count">COMING UP / 02—04</span></div>
+      <div class="next-list">
+        <a href="https://neon.com/docs/introduction/plans" target="_blank" rel="noreferrer"><span>02</span><b>免费数据库怎么选？Neon、Supabase 和 D1 的实际差异</b><small>数据库 / 小项目 / 免费额度</small><i>↗</i></a>
+        <a href="https://developers.cloudflare.com/r2/" target="_blank" rel="noreferrer"><span>03</span><b>图片和文件放在哪里？对象存储与 CDN 入门</b><small>对象存储 / 图片托管 / 成本</small><i>↗</i></a>
+        <a href="https://openrouter.ai/collections/free-models" target="_blank" rel="noreferrer"><span>04</span><b>免费 AI API 能做什么？模型体验与限制实测</b><small>模型 / API / Token</small><i>↗</i></a>
+      </div>
+    </section>
+
+    <section class="lab-bottom shell">
+      <span class="resource-kicker">THE POINT OF THIS LAB</span>
+      <h2>工具会变，<em>经验可以留下。</em></h2>
+      <p>我会持续记录资源变化、真实使用过程和最终结论。比起收藏一百个链接，更希望每一次尝试都能留下一个可复用的方法。</p>
+      <a href="index.html#projects">回到像素与参数 <b>↗</b></a>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <a class="brand" href="index.html#home"><span class="brand-mark">P<span>.</span></span><span><b>像素与参数<span class="orange">.</span></b><small>探索 AI，记录实践，创造更多可能。</small></span></a>
+    <div class="footer-center"><span>Built with curiosity.</span><span>© 2026 像素与参数</span></div>
+    <div class="footer-links"><a href="https://github.com/jiarus" target="_blank" rel="noreferrer">GH</a><a href="mailto:hello@example.com">✉</a></div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

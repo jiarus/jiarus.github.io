@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="使用免费开源工具 Subtitle Edit 和本地语音识别模型，把长视频转换为 SRT 字幕或纯文本稿，适合课程、访谈、会议和视频素材整理。">
+  <title>如何用 AI 从长视频中提取字幕，整理成文字稿？ · 像素与参数</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../notes/editorial.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="header shell">
+    <a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span>像素与参数<span class="orange">.</span></span></a>
+    <button class="menu-toggle" aria-label="打开导航" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" aria-label="主导航"><a href="../index.html#home">首页</a><a href="../index.html#projects">项目</a><a href="../resources.html">免费资源</a><a href="../index.html#practice">实践</a><a class="active" href="../notes.html">笔记</a><a class="nav-cta" href="../index.html#about">关于我 <b>↗</b></a></nav>
+  </header>
+  <main class="editorial shell">
+    <div class="editorial-breadcrumb"><a href="../notes.html">笔记</a><span>/</span><span>AI 视频处理</span></div>
+    <article>
+      <header class="editorial-header">
+        <div class="editorial-meta"><span>AI 视频处理</span><i>·</i><span>操作教程</span><i>·</i><span>约 8 分钟</span></div>
+        <h1>如何用 AI 从长视频中提取字幕，整理成文字稿？</h1>
+        <p class="editorial-deck">使用免费开源工具 Subtitle Edit 和本地语音识别模型，把长视频转换为 SRT 字幕或纯文本稿，适合课程、访谈、会议和视频素材整理。</p>
+        <div class="editorial-byline"><span class="byline-mark">P.</span><span><b>像素与参数</b><small>整理于 2026.12.24 · 根据项目官方文档整理</small></span></div>
+      </header>
+      <nav class="editorial-toc" aria-label="文章目录"><b>本文目录</b><a href="#result">01. 最后能得到什么</a><a href="#download">02. 安装 Subtitle Edit</a><a href="#transcribe">03. 把视频转成字幕</a><a href="#text">04. 导出纯文字稿</a><a href="#batch">05. 批量处理视频</a><a href="#accuracy">06. 准确率和隐私</a></nav>
+      <div class="editorial-body"><div class="article-callout"><b>本文实践状态</b><p>当前版本：已根据项目官方文档整理操作步骤与注意事项。本文尚未标记为作者环境实测；后续完成实际操作后，会补充真实截图、环境信息、遇到的问题和验证结果。不同设备、账户和网络环境可能产生差异，请以实际操作结果为准。</p></div><p>一段一小时的课程或访谈，如果要从头听一遍并整理成文字稿，成本不低。语音识别模型可以先把音频转成带时间轴的字幕，再由人检查专有名词、数字和容易听错的句子。</p>
+<p>这里介绍 <strong>Subtitle Edit 5</strong>。它是免费开源的字幕编辑工具，支持 Whisper、Qwen3 ASR 等语音转文字引擎。选择本地引擎时，识别可以在自己的电脑上运行，不必把视频上传到在线转写服务。</p>
+<h2 id="result">01. 最后能得到什么</h2>
+<p>完成后通常能得到两种文件：<code>.srt</code> 字幕文件（每段文字带开始和结束时间），以及不带时间轴的纯文本稿。前者可以导入剪辑软件或播放器，后者可以交给 AI 总结、提取章节和整理笔记。</p>
+<h2 id="download">02. 安装 Subtitle Edit</h2>
+<ol><li>打开 <a href="https://subtitleedit.github.io/subtitleedit/" target="_blank" rel="noreferrer">Subtitle Edit 官方文档</a>，进入下载页面，获取 Subtitle Edit 5 对应系统版本。</li><li>安装并启动软件。第一次使用语音识别功能时，软件可能提示下载对应引擎或模型。</li><li>如果希望视频留在本地处理，选择本地识别引擎，例如 Whisper CPP；按软件提示下载组件和模型。</li></ol>
+<p>模型越大通常识别能力越好，但占用空间和处理时间也更多。第一次测试可以选较小模型，确认流程跑通后再根据准确率和速度调整。</p>
+<h2 id="transcribe">03. 把视频转成字幕</h2>
+<ol><li>在 Subtitle Edit 中打开视频文件。</li><li>选择菜单 <strong>Video → Speech to text…</strong>。</li><li>在 Engine 中选择本地语音识别引擎，例如 Whisper CPP；如果尚未安装，点击界面提供的下载入口。</li><li>选择模型，并把 Input language 设置成视频实际使用的语言，例如 Chinese。音频语言明确时，不建议完全依赖自动识别。</li><li>点击 Transcribe，等待识别完成。</li></ol>
+<div class="editorial-visual-ref"><span class="visual-ref-kicker">官方操作说明</span><p>Subtitle Edit 官方文档列出了打开视频、选择引擎和模型、设置语言、开始转写以及批量处理的流程。</p><a href="https://subtitleedit.github.io/subtitleedit/features/speech-to-text.html" target="_blank" rel="noreferrer">查看 Speech to Text 指南 ↗</a></div>
+<p>识别结束后，先在字幕列表里检查内容。重点看人名、品牌名、英文缩写、数字、口音较重的句子，以及背景音乐或多人同时说话的片段。</p>
+<h2 id="text">04. 导出纯文字稿</h2>
+<p>如果要给剪辑软件使用，保存为 <code>.srt</code> 即可。如果目的是整理文章或交给 AI 总结，可以使用：</p>
+<p><strong>File → Export → Plain text</strong>，导出不含时间码的纯文本。也可以保留 SRT 作为原始版本，之后再根据需要生成清稿。</p>
+<p>建议文件命名保持视频名一致，例如：</p>
+<pre><code>interview.mp4
+interview.srt
+interview.txt</code></pre>
+<p>这样视频、字幕和文字稿能对应起来，后期查找和修订也更方便。</p>
+<h2 id="batch">05. 一次处理多个视频</h2>
+<p>Subtitle Edit 的 Speech to text 窗口提供 Batch mode。切换到批量模式后，添加多个视频文件，选择识别引擎和模型，再开始转写。官方文档说明，批量结果会以 <code>.srt</code> 文件形式保存在对应视频旁边。</p>
+<p>如果素材很多，建议先选一段 3～5 分钟的视频做小样，确认语言、模型和输出格式正确，再批量运行，避免整批文件都用错设置。</p>
+<h2 id="accuracy">06. 准确率和隐私</h2>
+<ul><li><strong>识别不是校对：</strong>语音模型可能听错专有名词、数字、口头语和多人对话。重要内容必须回听核对。</li><li><strong>硬件影响速度：</strong>CPU 可以运行部分本地引擎，但可能需要更长时间；支持的 GPU 后端可以加速，具体取决于系统和硬件。</li><li><strong>模型影响结果：</strong>小模型更快、更省空间；大模型通常更准确，但运行更慢。用自己的素材先测试再选择。</li><li><strong>本地处理更利于隐私：</strong>使用本地引擎时，视频不需要上传到在线转写服务；如果切换到云端 ASR，则要重新评估数据和隐私政策。</li></ul>
+<p>最后可以把文字稿交给 AI 做摘要，但建议把“原始转写”和“AI 整理稿”分开保存，避免摘要或润色覆盖原始内容。</p>
+<div class="editorial-sources"><b>官方资料</b><ul><li><a href="https://subtitleedit.github.io/subtitleedit/" target="_blank" rel="noreferrer">Subtitle Edit 5 文档</a></li><li><a href="https://subtitleedit.github.io/subtitleedit/features/speech-to-text.html" target="_blank" rel="noreferrer">语音转文字操作指南</a></li><li><a href="https://subtitleedit.github.io/subtitleedit/features/file.html" target="_blank" rel="noreferrer">文件菜单与纯文本导出</a></li></ul><p>说明：本文介绍本地识别流程。不同操作系统和硬件可选引擎不同，模型下载体积、速度和识别效果也会变化。请用短视频先验证配置。</p></div></div>
+    </article>
+    <div class="editorial-end"><a href="../notes.html">← 返回全部笔记</a><span>像素与参数 · 记录真实实践</span></div>
+  </main>
+  <footer class="footer shell"><a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span><b>像素与参数<span class="orange">.</span></b><small>探索 AI，记录实践，创造更多可能。</small></span></a><div class="footer-center"><span>Built with curiosity.</span><span>© 2026 像素与参数</span></div><div class="footer-links"><a href="https://github.com/jiarus" target="_blank" rel="noreferrer">GH</a><a href="mailto:hello@example.com">✉</a></div></footer>
+  <script src="../app.js"></script>
+</body></html>

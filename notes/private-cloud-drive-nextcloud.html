@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="使用 Nextcloud 搭建自己的文件存储与同步空间，了解服务器、域名、Docker、手机电脑客户端和备份需要准备什么。">
+  <title>如何搭建自己的私人网盘？手机电脑都能访问 · 像素与参数</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../notes/editorial.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="header shell">
+    <a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span>像素与参数<span class="orange">.</span></span></a>
+    <button class="menu-toggle" aria-label="打开导航" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" aria-label="主导航"><a href="../index.html#home">首页</a><a href="../index.html#projects">项目</a><a href="../resources.html">免费资源</a><a href="../index.html#practice">实践</a><a class="active" href="../notes.html">笔记</a><a class="nav-cta" href="../index.html#about">关于我 <b>↗</b></a></nav>
+  </header>
+  <main class="editorial shell">
+    <div class="editorial-breadcrumb"><a href="../notes.html">笔记</a><span>/</span><span>私人网盘</span></div>
+    <article>
+      <header class="editorial-header">
+        <div class="editorial-meta"><span>私人网盘</span><i>·</i><span>操作教程</span><i>·</i><span>约 9 分钟</span></div>
+        <h1>如何搭建自己的私人网盘？手机电脑都能访问</h1>
+        <p class="editorial-deck">使用 Nextcloud 搭建自己的文件存储与同步空间，了解服务器、域名、Docker、手机电脑客户端和备份需要准备什么。</p>
+        <div class="editorial-byline"><span class="byline-mark">P.</span><span><b>像素与参数</b><small>整理于 2026.12.24 · 根据项目官方文档整理</small></span></div>
+      </header>
+      <nav class="editorial-toc" aria-label="文章目录"><b>本文目录</b><a href="#choice">01. 先确认适不适合自己</a><a href="#prepare">02. 准备服务器和域名</a><a href="#install">03. 安装 Nextcloud AIO</a><a href="#setup">04. 完成初始化</a><a href="#devices">05. 手机和电脑访问</a><a href="#backup">06. 备份与安全</a></nav>
+      <div class="editorial-body"><div class="article-callout"><b>本文实践状态</b><p>当前版本：已根据项目官方文档整理操作步骤与注意事项。本文尚未标记为作者环境实测；后续完成实际操作后，会补充真实截图、环境信息、遇到的问题和验证结果。不同设备、账户和网络环境可能产生差异，请以实际操作结果为准。</p></div><p>如果你希望照片、文档和项目文件放在自己管理的存储空间里，并且手机、电脑都能访问，可以考虑搭建一个私人网盘。这里使用 <strong>Nextcloud</strong>：它是开源的文件同步与共享平台，提供网页端、桌面同步客户端和手机 App。</p>
+<p>先说清楚成本：Nextcloud 软件本身开源，但运行它需要一台长期在线的设备、存储空间和网络。使用云服务器通常会产生服务器和硬盘费用；放在家里则需要电脑持续开机，并处理外网访问问题。它不是“搭建后永久免费、无限容量”的网盘。</p>
+<div class="editorial-visual-ref"><span class="visual-ref-kicker">项目与客户端</span><p>先查看 Nextcloud 官方项目及客户端入口，再决定是否采用自托管方案。</p><a href="https://nextcloud.com/" target="_blank" rel="noreferrer">Nextcloud 官方网站 ↗</a></div>
+<h2 id="choice">01. 先确认适不适合自己</h2>
+<p>Nextcloud 适合希望自己管理文件、需要多设备同步、并愿意维护服务器的人。它可以通过网页上传下载，也能把指定文件夹同步到电脑；手机端可浏览、上传照片和访问文件。</p>
+<ul><li><strong>适合：</strong>有一台长期在线的云服务器、家用服务器或 NAS；愿意做备份和更新。</li><li><strong>不太适合：</strong>只想临时传几个文件，或不愿意维护服务器。此时直接使用现成网盘更省心。</li></ul>
+<p>如果你只是想在外面访问家里电脑上的文件，不需要完整网盘界面，可以先看本站的 <a href="home-pc-remote-file-server-tailscale.html">家用电脑远程文件服务器教程</a>，它的配置更少。</p>
+<h2 id="prepare">02. 准备服务器和域名</h2>
+<p>本教程以 Linux 服务器 + Docker + Nextcloud All-in-One（AIO）为例。开始前准备：</p>
+<ul><li>一台能够持续运行的 Linux 服务器，并预留足够的磁盘空间。</li><li>已安装 Docker，且使用 Nextcloud AIO 支持的标准 Docker 安装方式；官方说明不支持 Ubuntu Snap 版 Docker。</li><li>一个指向服务器公网 IP 的域名。正式对外访问需要可靠的 HTTPS 配置。</li><li>服务器防火墙和云厂商安全组可以按官方要求开放端口。</li></ul>
+<p>如果没有公网 IP、域名或端口转发经验，先不要直接把服务暴露到公网。家庭网络和云服务器的网络结构不同，应该先确认外网访问方案。</p>
+<h2 id="install">03. 安装 Nextcloud AIO</h2>
+<p>先按照 Docker 官方文档安装 Docker Engine，并确认命令可正常运行：</p>
+<pre><code>docker --version
+sudo docker info</code></pre>
+<p>确认没有其他 Web 服务占用相关端口后，按 Nextcloud AIO 官方 Linux 安装说明启动主容器：</p>
+<pre><code>sudo docker run \
+  --init \
+  --sig-proxy=false \
+  --name nextcloud-aio-mastercontainer \
+  --restart always \
+  --publish 80:80 \
+  --publish 8080:8080 \
+  --publish 8443:8443 \
+  --volume nextcloud_aio_mastercontainer:/mnt/docker-aio-config \
+  --volume /var/run/docker.sock:/var/run/docker.sock:ro \
+  ghcr.io/nextcloud-releases/all-in-one:latest</code></pre>
+<p>这条命令会启动 AIO 管理容器。它会管理后续的 Nextcloud 组件容器；不要随意修改容器名和配置卷名称。80、8080、8443 端口的用途和反向代理场景的差异，请以官方说明为准。</p>
+<div class="editorial-visual-ref"><span class="visual-ref-kicker">关键官方安装说明</span><p>Nextcloud AIO 官方文档包含完整启动命令、端口解释、首次初始化和反向代理配置。若服务器已有 Nginx、Caddy 或其他反向代理，不要直接照搬默认端口方案。</p><a href="https://github.com/nextcloud/all-in-one#how-to-use-this" target="_blank" rel="noreferrer">查看 Nextcloud AIO 官方安装步骤 ↗</a></div>
+<h2 id="setup">04. 完成初始化</h2>
+<p>容器启动后，在浏览器打开 <code>https://服务器公网IP:8080</code> 进入 AIO 管理界面。首次访问使用的是自签名证书，浏览器会显示证书提醒；确认访问的是自己的服务器地址后，再继续初始化。</p>
+<p>按照页面提示完成域名校验和组件配置。正常对外访问需要域名正确解析到服务器，并满足 AIO 对网络端口和证书的要求。配置完成后，从 AIO 页面启动 Nextcloud 容器，等待服务初始化。</p>
+<p>不要为了“先能打开”就关闭 HTTPS 或使用不可信的第三方反向代理配置。若已有反向代理，请单独阅读 AIO 的 Reverse Proxy 文档。</p>
+<h2 id="devices">05. 手机和电脑访问</h2>
+<p>服务启动后，使用浏览器访问你的 Nextcloud 域名，创建管理员账户并登录。随后可以安装官方客户端：</p>
+<ul><li><strong>电脑：</strong>安装 Nextcloud Desktop，同步指定的本地文件夹；不必把整个硬盘都同步上去。</li><li><strong>手机：</strong>安装 Android 或 iOS 客户端，登录同一个服务器地址，按需上传照片或下载文件。</li><li><strong>分享文件：</strong>在网页端选择文件或文件夹，创建公开分享链接，并根据用途设置只读、允许上传或密码保护等权限。</li></ul>
+<p>第一次使用时建议只同步一个测试文件夹，分别在电脑和手机上传、修改、删除一个测试文件，确认同步方向和冲突处理符合预期后，再迁移重要资料。</p>
+<div class="editorial-visual-ref"><span class="visual-ref-kicker">官方用户手册</span><p>文件同步、共享链接和 WebDAV 的使用方式都可以在官方手册中找到。</p><a href="https://docs.nextcloud.com/server/stable/user_manual/" target="_blank" rel="noreferrer">Nextcloud 用户手册 ↗</a></div>
+<h2 id="backup">06. 备份与安全</h2>
+<ul><li>为管理员账户设置强密码，并启用双因素认证（如当前部署版本支持）。</li><li>只给需要的人创建账户；公开分享链接尽量设置密码和有效期。</li><li>定期更新 Nextcloud 和 AIO 组件，更新前先确认备份可用。</li><li>备份不能只放在同一台服务器的同一块硬盘上。至少准备一份独立位置的备份，并定期做恢复测试。</li><li>不要把服务器管理界面、数据库或 SMB 等管理端口直接暴露给所有公网来源。</li></ul>
+<p>私人网盘真正的难点不是安装成功，而是长期运行、权限管理、备份和恢复。先用非重要文件完成一次完整测试，再决定是否把唯一副本迁入。</p>
+<div class="editorial-sources"><b>官方资料</b><ul><li><a href="https://github.com/nextcloud/all-in-one" target="_blank" rel="noreferrer">Nextcloud All-in-One 安装说明</a></li><li><a href="https://docs.nextcloud.com/server/stable/user_manual/" target="_blank" rel="noreferrer">Nextcloud 用户手册</a></li><li><a href="https://docs.nextcloud.com/server/stable/user_manual/en/files/sharing.html" target="_blank" rel="noreferrer">文件分享说明</a></li><li><a href="https://docs.nextcloud.com/server/stable/user_manual/id/files/access_webdav.html" target="_blank" rel="noreferrer">WebDAV 与同步客户端</a></li><li><a href="https://docs.docker.com/engine/install/" target="_blank" rel="noreferrer">Docker Engine 安装文档</a></li></ul><p>说明：本文按官方文档整理操作路径，未声称在所有云厂商和网络环境中完成实测。服务器规格、端口策略、反向代理和域名配置可能不同，正式存储数据前请先用测试文件验证同步与备份。</p></div></div>
+    </article>
+    <div class="editorial-end"><a href="../notes.html">← 返回全部笔记</a><span>像素与参数 · 记录真实实践</span></div>
+  </main>
+  <footer class="footer shell"><a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span><b>像素与参数<span class="orange">.</span></b><small>探索 AI，记录实践，创造更多可能。</small></span></a><div class="footer-center"><span>Built with curiosity.</span><span>© 2026 像素与参数</span></div><div class="footer-links"><a href="https://github.com/jiarus" target="_blank" rel="noreferrer">GH</a><a href="mailto:hello@example.com">✉</a></div></footer>
+  <script src="../app.js"></script>
+</body></html>

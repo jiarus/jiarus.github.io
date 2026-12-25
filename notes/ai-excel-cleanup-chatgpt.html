@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="把 Excel 文件交给 ChatGPT 做数据检查、格式统一、重复值识别和异常排查，再生成一份新的整理结果。附可复制提示词和人工复核清单。">
+  <title>如何让 AI 帮你处理 Excel？从混乱数据到整洁表格 · 像素与参数</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../notes/editorial.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="header shell">
+    <a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span>像素与参数<span class="orange">.</span></span></a>
+    <button class="menu-toggle" aria-label="打开导航" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" aria-label="主导航"><a href="../index.html#home">首页</a><a href="../index.html#projects">项目</a><a href="../resources.html">免费资源</a><a href="../index.html#practice">实践</a><a class="active" href="../notes.html">笔记</a><a class="nav-cta" href="../index.html#about">关于我 <b>↗</b></a></nav>
+  </header>
+  <main class="editorial shell">
+    <div class="editorial-breadcrumb"><a href="../notes.html">笔记</a><span>/</span><span>AI 办公</span></div>
+    <article>
+      <header class="editorial-header">
+        <div class="editorial-meta"><span>AI 办公</span><i>·</i><span>操作教程</span><i>·</i><span>约 7 分钟</span></div>
+        <h1>如何让 AI 帮你处理 Excel？从混乱数据到整洁表格</h1>
+        <p class="editorial-deck">把 Excel 文件交给 ChatGPT 做数据检查、格式统一、重复值识别和异常排查，再生成一份新的整理结果。附可复制提示词和人工复核清单。</p>
+        <div class="editorial-byline"><span class="byline-mark">P.</span><span><b>像素与参数</b><small>整理于 2026.12.24 · 根据项目官方文档整理</small></span></div>
+      </header>
+      <nav class="editorial-toc" aria-label="文章目录"><b>本文目录</b><a href="#prepare">01. 整理前先备份</a><a href="#upload">02. 上传 Excel 文件</a><a href="#prompt">03. 用提示词描述清洗规则</a><a href="#review">04. 检查清洗结果</a><a href="#export">05. 导出和复核</a><a href="#privacy">06. 隐私与限制</a></nav>
+      <div class="editorial-body"><div class="article-callout"><b>本文实践状态</b><p>当前版本：已根据项目官方文档整理操作步骤与注意事项。本文尚未标记为作者环境实测；后续完成实际操作后，会补充真实截图、环境信息、遇到的问题和验证结果。不同设备、账户和网络环境可能产生差异，请以实际操作结果为准。</p></div><p>拿到一份别人发来的 Excel，经常会遇到列名不统一、日期格式混乱、重复记录、空值、数字被识别成文本等问题。手动处理当然可以，但如果不熟悉 Excel 函数和数据透视表，第一步往往就不知道从哪里开始。</p>
+<p>ChatGPT 的数据分析功能可以读取常见表格文件，检查字段、总结异常、执行数据转换，并按要求生成表格或文件。适合先让 AI 帮你理解数据，再明确告诉它要怎么清理。</p>
+<h2 id="prepare">01. 整理前先备份</h2>
+<p>先复制一份原始文件，不要直接覆盖原件。清洗前快速检查：</p>
+<ul><li>第一行是否为字段名。</li><li>每一行是否代表一条记录。</li><li>有没有把几张不相关的小表放在同一张工作表中。</li><li>是否存在合并单元格、空行或空列把数据区域隔开。</li></ul>
+<p>OpenAI 官方建议使用清晰的列标题、一行一条记录，并尽量避免多个不相关表格混在同一工作表中。</p>
+<h2 id="upload">02. 上传 Excel 文件</h2>
+<ol><li>打开 ChatGPT 新对话。</li><li>点击输入框附近的附件按钮，选择要处理的 <code>.xlsx</code> 或 <code>.csv</code> 文件。</li><li>上传后先让 ChatGPT 只检查，不要立即修改数据。</li></ol>
+<p>第一轮可以这样问：</p>
+<pre><code>请先检查这份 Excel，不要修改文件。
+请告诉我：
+1. 有哪些工作表、每张表大概多少行和列
+2. 每列的数据类型和含义
+3. 是否有重复记录、空值、日期或数字格式问题
+4. 你建议清理哪些问题
+请先输出检查报告，等我确认后再执行。</code></pre>
+<h2 id="prompt">03. 用提示词描述清洗规则</h2>
+<p>不要只说“帮我整理一下”。你需要告诉 AI 哪些规则可以改，哪些字段必须保持原样。例如：</p>
+<pre><code>请根据刚才的检查报告，生成一份清洗后的新 Excel。
+要求：
+1. 保留原始工作簿，不要覆盖原文件
+2. 统一日期格式为 YYYY-MM-DD
+3. 清理首尾空格，但不要改动原始文本含义
+4. 对完全重复的记录单独标记，不要直接删除
+5. 空值保留为空，不要自行猜测补齐
+6. 金额字段统一为数值格式，保留两位小数
+7. 增加一个“清洗说明”工作表，记录每项变更和影响行数
+8. 输出新文件，并列出无法自动判断的问题</code></pre>
+<p>这只是一个示例模板。不同文件的数据含义不同，例如订单号、身份证号、邮编和商品编码可能必须按文本保存，否则前导零会丢失。让 AI 先解释列含义，再决定转换规则。</p>
+<h2 id="review">04. 检查清洗结果</h2>
+<p>文件生成后，不要直接把它当成最终结果。至少抽查以下内容：</p>
+<ul><li><strong>行数：</strong>清洗前后总行数变化是否符合预期。</li><li><strong>关键字段：</strong>订单号、用户编号、产品编码等是否被转换或截断。</li><li><strong>日期和金额：</strong>有没有月份和日期颠倒、货币单位误判、精度丢失。</li><li><strong>重复数据：</strong>AI 是标记、合并还是删除了记录，是否符合规则。</li><li><strong>公式：</strong>原工作簿中的公式、引用关系、格式和多个 Sheet 是否被保留。</li></ul>
+<p>如果你的工作簿包含公式、宏、复杂格式、外部链接或多表关联，先用小副本测试。数据分析工具不应被假设为能够无损保留所有 Excel 功能。</p>
+<h2 id="export">05. 导出和复核</h2>
+<p>让 ChatGPT 提供清洗后的新文件，并说明变更记录。下载后用 Excel 或其他兼容表格软件打开，检查工作表名称、关键字段、公式和几条典型数据。确认无误后，再把清洗结果用于后续工作。</p>
+<p>对重要业务数据，建议保留三份材料：原始文件、清洗后文件、清洗规则和变更记录。这样以后发现问题，才能追溯哪些数据被改过。</p>
+<h2 id="privacy">06. 隐私与限制</h2>
+<ul><li>不要上传公司机密、客户个人信息、账号凭证、未授权的业务数据或受保密协议约束的文件。</li><li>文件上传类型、大小限制和可用次数会受账户方案、模型及工作区设置影响，以当前产品界面和官方帮助为准。</li><li>AI 可能误解字段含义或执行错误转换，不能把它当成无需复核的数据清洗系统。</li><li>复杂的固定任务更适合 Excel Power Query、脚本或数据库流程；AI 更适合帮助你理解数据、生成规则和处理一次性任务。</li></ul>
+<p>最稳妥的流程是：先检查、再确认规则、生成副本、最后人工抽查。让 AI 负责加速，不要把数据责任也一起交出去。</p>
+<div class="editorial-sources"><b>官方资料</b><ul><li><a href="https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt" target="_blank" rel="noreferrer">OpenAI：Data analysis with ChatGPT</a></li><li><a href="https://help.openai.com/en/articles/9213685-extracting-insights-with-chatgpt-data-analysis" target="_blank" rel="noreferrer">OpenAI：从数据文件提取信息</a></li><li><a href="https://help.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets" target="_blank" rel="noreferrer">ChatGPT for Excel and Google Sheets</a></li></ul><p>说明：本文以通过 ChatGPT 上传文件进行数据分析为主。文件支持、上传限额和 Excel 插件可用性会随方案、工作区和地区变化；实际操作请以账户界面为准。</p></div></div>
+    </article>
+    <div class="editorial-end"><a href="../notes.html">← 返回全部笔记</a><span>像素与参数 · 记录真实实践</span></div>
+  </main>
+  <footer class="footer shell"><a class="brand" href="../index.html#home"><span class="brand-mark">P<span>.</span></span><span><b>像素与参数<span class="orange">.</span></b><small>探索 AI，记录实践，创造更多可能。</small></span></a><div class="footer-center"><span>Built with curiosity.</span><span>© 2026 像素与参数</span></div><div class="footer-links"><a href="https://github.com/jiarus" target="_blank" rel="noreferrer">GH</a><a href="mailto:hello@example.com">✉</a></div></footer>
+  <script src="../app.js"></script>
+</body></html>
